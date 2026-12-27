@@ -15,8 +15,11 @@ const screens = {
 const modalRoot = document.getElementById('modal-root');
 const pageCache = new Map();
 
-let authPageLoaded = false;
+let authPagePromise = null;
 let currentProfile = null;
+let activeScreen = 'splash';
+let activeAuthView = null;
+let routeQueue = Promise.resolve();
 
 // Reusable 0ms page loader (caches separate pages/*.html files in memory)
 export async function loadPage(path, container) {
@@ -29,16 +32,27 @@ export async function loadPage(path, container) {
 }
 
 function showScreen(name) {
+  activeScreen = name;
   Object.entries(screens).forEach(([key, el]) => {
     el.classList.toggle('active', key === name);
   });
 }
 
-async function ensureLoginPageLoaded() {
-  if (authPageLoaded) return;
-  await loadPage('pages/login.html', screens.auth);
-  bindLoginEvents(screens.auth);
-  authPageLoaded = true;
+// Single-flight loader: prevents concurrent boot events from injecting HTML twice
+function ensureLoginPageLoaded() {
+  if (!authPagePromise) {
+    authPagePromise = (async () => {
+      await loadPage('pages/login.html', screens.auth);
+      if (!screens.auth.querySelector('#auth-form')) {
+        throw new Error('pages/login.html is empty or not found.');
+      }
+      bindLoginEvents(screens.auth);
+    })().catch((err) => {
+      authPagePromise = null;
+      throw err;
+    });
+  }
+  return authPagePromise;
 }
 
 function renderPlaceholderTabs(profile) {
@@ -65,17 +79,12 @@ function renderPlaceholderTabs(profile) {
 
   const marketDesc = document.getElementById('tab-market-desc');
   if (marketDesc) {
-    marketDesc.textContent = `Signed in as ${profile.display_name} (@${profile.username}). Live charts plug in here.`;
-  }
-}
-
-function updateProfileUI(profile) {
-  currentProfile = profile;
-  document.getElementById('hdr-cash').textContent = `$${Number(profile.cash_balance).toLocaleString()}`;
+    marketDesc.textContent = `Signed in as ${profile.display_name} (@${profile.username}). Live charts plug in here.`; } }  function updateProfileUI(profile) { currentProfile = profile; document.getElementById('hdr-cash').textContent = `$${Number(profile.cash_balance).toLocaleString()}`;
   renderPlaceholderTabs(profile);
 }
 
 function enterApp(profile) {
+  activeAuthView = null;
   updateProfileUI(profile);
   showScreen('app');
 }
@@ -84,8 +93,14 @@ async function routeUser(session) {
   if (!session) {
     currentProfile = null;
     await ensureLoginPageLoaded();
-    showAuthView(screens.auth);
+
+    // Avoid redundant re-mount if login screen is already active
+    if (activeScreen === 'auth' && activeAuthView === 'login') return;
+
+    // Show auth screen FIRST so Google button measures real container width
     showScreen('auth');
+    activeAuthView = 'login';
+    showAuthView(screens.auth);
     return;
   }
 
@@ -100,15 +115,17 @@ async function routeUser(session) {
   if (error) {
     console.error('Profile load error:', error);
     await ensureLoginPageLoaded();
-    showAuthView(screens.auth);
     showScreen('auth');
+    activeAuthView = 'login';
+    showAuthView(screens.auth);
     return;
   }
 
   if (!profile) {
     await ensureLoginPageLoaded();
-    showOnboardingView(screens.auth, session.user, enterApp);
     showScreen('auth');
+    activeAuthView = 'onboarding';
+    showOnboardingView(screens.auth, session.user, enterApp);
   } else {
     enterApp(profile);
   }
@@ -137,19 +154,21 @@ document.getElementById('btn-logout').addEventListener('click', async () => {
 function showBootError(err) {
   const el = document.querySelector('#screen-splash .splash-mark');
   if (el) {
-    el.innerHTML = `<div style="color:#f43f5e;text-align:center;padding:20px;max-width:320px;">
+    el.innerHTML = `<div style="color:#e11d48;text-align:center;padding:20px;max-width:320px;">
       <strong>Boot error:</strong><br>${err?.message || err}
     </div>`;
   }
 }
 
-async function safeRoute(session) {
-  try {
-    await routeUser(session);
-  } catch (err) {
-    console.error(err);
-    showBootError(err);
-  }
+// Serialize all route calls so overlapping auth events never race
+function safeRoute(session) {
+  routeQueue = routeQueue
+    .then(() => routeUser(session))
+    .catch((err) => {
+      console.error(err);
+      showBootError(err);
+    });
+  return routeQueue;
 }
 
 async function boot() {

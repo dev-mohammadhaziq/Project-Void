@@ -3,11 +3,27 @@ import { sb } from './supabase.js';
 const GOOGLE_CLIENT_ID = '429874784825-qf0nsce4ceruu7i5q9j79hhg0d08kml3.apps.googleusercontent.com';
 const USER_REGEX = /^[a-z0-9_]{3,16}$/;
 
-let isBound = false;
+const EYE_OPEN_SVG = `
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+    <circle cx="12" cy="12" r="3"></circle>
+  </svg>
+`;
+
+const EYE_OFF_SVG = `
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"></path>
+    <path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"></path>
+    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+    <line x1="1" y1="1" x2="23" y2="23"></line>
+  </svg>
+`;
+
 let authMode = 'login';
 let activeUser = null;
 let onProfileDone = null;
 let currentRawNonce = null;
+let googleMountSeq = 0;
 
 async function createNoncePair() {
   const bytes = new Uint8Array(16);
@@ -16,6 +32,54 @@ async function createNoncePair() {
   const hashBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rawNonce));
   const hashedNonce = Array.from(new Uint8Array(hashBuf), (b) => b.toString(16).padStart(2, '0')).join('');
   return { rawNonce, hashedNonce };
+}
+
+function ensureGsiLoaded(forceReload = false, timeoutMs = 10000) {
+  if (window.google?.accounts?.id) return Promise.resolve(true);
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      clearInterval(pollTimer);
+      clearTimeout(timeoutTimer);
+      resolve(ok);
+    };
+
+    let script = document.querySelector('script[src*="accounts.google.com/gsi/client"]');
+    const needsFreshScript =
+      forceReload ||
+      !script ||
+      script.dataset.failed === '1' ||
+      document.readyState === 'complete';
+
+    if (needsFreshScript) {
+      if (script) script.remove();
+      script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
+    script.addEventListener('load', () => {
+      if (window.google?.accounts?.id) finish(true);
+    }, { once: true });
+
+    script.addEventListener('error', () => {
+      script.dataset.failed = '1';
+      finish(false);
+    }, { once: true });
+
+    const pollTimer = setInterval(() => {
+      if (window.google?.accounts?.id) finish(true);
+    }, 100);
+
+    const timeoutTimer = setTimeout(() => {
+      finish(Boolean(window.google?.accounts?.id));
+    }, timeoutMs);
+  });
 }
 
 function attachUsernameChecker(inputEl, msgEl, currentUsername = null) {
@@ -47,29 +111,42 @@ function attachUsernameChecker(inputEl, msgEl, currentUsername = null) {
   });
 }
 
-async function mountGoogleButton(container) {
+async function mountGoogleButton(container, forceReload = false) {
   const wrap = container.querySelector('#google-btn-wrap');
   const msg = container.querySelector('#auth-msg');
   if (!wrap) return;
 
-  // crypto.subtle requires HTTPS or localhost (Google Sign-In works on your live GitHub Pages URL)
+  const seq = ++googleMountSeq;
+
+  // crypto.subtle requires HTTPS or localhost
   if (!window.crypto?.subtle) {
     wrap.innerHTML = `<span class="muted" style="font-size:0.82rem;">Google Sign-In activates on your live HTTPS link</span>`;
     return;
   }
 
-  let tries = 0;
-  while (!window.google?.accounts?.id && tries < 25) {
-    await new Promise((r) => setTimeout(r, 150));
-    tries++;
-  }
+  wrap.innerHTML = `<span class="muted" style="font-size:0.84rem;">Loading Google Sign-In...</span>`;
 
-  if (!window.google?.accounts?.id) {
-    wrap.innerHTML = `<span class="muted" style="font-size:0.82rem;">Google Sign-In unavailable offline</span>`;
+  const loaded = await ensureGsiLoaded(forceReload);
+  if (seq !== googleMountSeq) return;
+
+  if (!loaded || !window.google?.accounts?.id) {
+    const reason = navigator.onLine
+      ? 'Google Sign-In blocked or slow —'
+      : 'Offline —';
+    wrap.innerHTML = `
+      <span class="muted" style="font-size:0.84rem;">
+        ${reason} <button type="button" id="btn-retry-google" class="link-btn">Retry</button>
+      </span>
+    `;
+    const retryBtn = wrap.querySelector('#btn-retry-google');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => mountGoogleButton(container, true));
+    }
     return;
   }
 
   const { rawNonce, hashedNonce } = await createNoncePair();
+  if (seq !== googleMountSeq) return;
   currentRawNonce = rawNonce;
 
   window.google.accounts.id.initialize({
@@ -106,9 +183,18 @@ async function mountGoogleButton(container) {
   });
 }
 
+function setPasswordVisibility(inpPass, btnTogglePass, show) {
+  inpPass.type = show ? 'text' : 'password';
+  btnTogglePass.classList.toggle('active', show);
+  btnTogglePass.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  btnTogglePass.setAttribute('aria-pressed', String(show));
+  btnTogglePass.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
+}
+
 export function bindLoginEvents(container) {
-  if (isBound) return;
-  isBound = true;
+  const authForm = container.querySelector('#auth-form');
+  if (!authForm || authForm.dataset.bound === '1') return;
+  authForm.dataset.bound = '1';
 
   const heading = container.querySelector('#auth-heading');
   const switchText = container.querySelector('#auth-switch-text');
@@ -125,15 +211,18 @@ export function bindLoginEvents(container) {
   // Toggle between Sign in and Join now
   btnToggleMode.addEventListener('click', () => {
     authMode = authMode === 'login' ? 'signup' : 'login';
+    authMsg.className = 'status-msg';
     authMsg.textContent = '';
 
     if (authMode === 'login') {
       heading.textContent = 'Sign in';
-      switchText.textContent = 'New to Project Void?';
+      switchText.textContent = 'New to Void?';
       btnToggleMode.textContent = 'Join now';
       lblId.textContent = 'Username or email';
       inpId.type = 'text';
+      inpId.autocomplete = 'username';
       inpId.placeholder = 'username or you@email.com';
+      inpPass.autocomplete = 'current-password';
       btnAuthSubmit.textContent = 'Sign in';
       rememberRow.classList.remove('hidden');
     } else {
@@ -142,7 +231,9 @@ export function bindLoginEvents(container) {
       btnToggleMode.textContent = 'Sign in';
       lblId.textContent = 'Email address';
       inpId.type = 'email';
+      inpId.autocomplete = 'email';
       inpId.placeholder = 'you@email.com';
+      inpPass.autocomplete = 'new-password';
       btnAuthSubmit.textContent = 'Join now';
       rememberRow.classList.add('hidden');
     }
@@ -150,13 +241,11 @@ export function bindLoginEvents(container) {
 
   // Show / Hide password eye button
   btnTogglePass.addEventListener('click', () => {
-    const isHidden = inpPass.type === 'password';
-    inpPass.type = isHidden ? 'text' : 'password';
-    btnTogglePass.classList.toggle('active', isHidden);
+    setPasswordVisibility(inpPass, btnTogglePass, inpPass.type === 'password');
   });
 
   // Email / Username Sign In & Sign Up
-  container.querySelector('#auth-form').addEventListener('submit', async (e) => {
+  authForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const identifier = inpId.value.trim();
     const password = inpPass.value;
@@ -184,13 +273,18 @@ export function bindLoginEvents(container) {
     try {
       if (authMode === 'signup') {
         localStorage.removeItem('void_ephemeral');
-        const { error } = await sb.auth.signUp({ email: identifier, password });
+        const { data, error } = await sb.auth.signUp({ email: identifier, password });
         if (error) throw error;
+        if (!data.session) {
+          authMsg.className = 'status-msg ok';
+          authMsg.textContent = 'Account created! Check your email to confirm.';
+        }
       } else {
         let email = identifier;
         if (!identifier.includes('@')) {
+          const cleanUsername = identifier.replace(/^@/, '').toLowerCase();
           const { data: found, error: rpcErr } = await sb.rpc('get_email_by_username', {
-            p_username: identifier.replace(/^@/, '')
+            p_username: cleanUsername
           });
           if (rpcErr || !found) throw new Error('Username not found.');
           email = found;
@@ -260,7 +354,8 @@ export function bindLoginEvents(container) {
       checkMsg.textContent = error.code === '23505' ? 'Username already taken.' : error.message;
       btnSave.disabled = false;
       return;
-    } 
+    }
+
     btnSave.disabled = false;
     if (onProfileDone) onProfileDone(data);
   });
@@ -269,8 +364,16 @@ export function bindLoginEvents(container) {
 export function showAuthView(container) {
   container.querySelector('#view-auth').classList.remove('hidden');
   container.querySelector('#view-onboarding').classList.add('hidden');
-  container.querySelector('#auth-msg').textContent = '';
-  container.querySelector('#inp-pass').value = '';
+
+  const authMsg = container.querySelector('#auth-msg');
+  const inpPass = container.querySelector('#inp-pass');
+  const btnTogglePass = container.querySelector('#btn-toggle-pass');
+
+  authMsg.className = 'status-msg';
+  authMsg.textContent = '';
+  inpPass.value = '';
+  setPasswordVisibility(inpPass, btnTogglePass, false);
+
   mountGoogleButton(container);
 }
 
@@ -287,6 +390,7 @@ export function showOnboardingView(container, user, onComplete) {
 
   inpName.value = user.user_metadata?.full_name || '';
   inpUser.value = '';
+  checkMsg.className = 'status-msg';
   checkMsg.textContent = '';
 }
 
@@ -295,7 +399,7 @@ export function openEditProfileModal(modalRoot, profile, onUpdated) {
     <div class="auth-shell">
       <div class="auth-card">
         <h2 class="auth-title" style="font-size:1.4rem;">Edit profile</h2>
-        <p class="auth-sub">Your changes sync everywhere across Project Void.</p>
+        <p class="auth-sub">Your changes sync everywhere across Void.</p>
 
         <form id="edit-profile-form" novalidate>
           <div class="field">
@@ -325,11 +429,17 @@ export function openEditProfileModal(modalRoot, profile, onUpdated) {
 
   modalRoot.classList.remove('hidden');
 
-  const closeModal = () => modalRoot.classList.add('hidden');
-  modalRoot.querySelector('#btn-cancel-edit').addEventListener('click', closeModal);
-  modalRoot.addEventListener('click', (e) => {
+  const onBackdropClick = (e) => {
     if (e.target === modalRoot) closeModal();
-  }, { once: true });
+  };
+
+  const closeModal = () => {
+    modalRoot.removeEventListener('click', onBackdropClick);
+    modalRoot.classList.add('hidden');
+  };
+
+  modalRoot.querySelector('#btn-cancel-edit').addEventListener('click', closeModal);
+  modalRoot.addEventListener('click', onBackdropClick);
 
   modalRoot.querySelector('#edit-profile-form').addEventListener('submit', async (e) => {
     e.preventDefault();
