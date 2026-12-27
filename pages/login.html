@@ -1,0 +1,102 @@
+<div class="auth-page">
+  <div class="auth-shell">
+
+    <div class="auth-brand">
+      <span class="brand-dot"></span>
+      <span>Project Void</span>
+    </div>
+
+    <!-- VIEW 1: Sign In / Create Account -->
+    <div id="view-auth" class="auth-card">
+      <h1 id="auth-heading" class="auth-title">Sign in</h1>
+      <p class="auth-sub">
+        <span id="auth-switch-text">New to Project Void?</span>
+        <button id="btn-toggle-mode" class="link-btn" type="button">Join now</button>
+      </p>
+
+      <!-- Official Google Sign-In pill renders here (no supabase.co redirect) -->
+      <div id="google-btn-wrap" class="google-btn-wrap"></div>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label id="lbl-id" for="inp-id">Username or email</label>
+          <input
+            id="inp-id"
+            type="text"
+            autocomplete="username"
+            required
+            placeholder="username or you@email.com"
+          />
+        </div>
+
+        <div class="field">
+          <label for="inp-pass">Password</label>
+          <div class="pass-wrap">
+            <input
+              id="inp-pass"
+              type="password"
+              minlength="6"
+              autocomplete="current-password"
+              required
+              placeholder="Enter password"
+            />
+            <button id="btn-toggle-pass" class="eye-btn" type="button" aria-label="Show password">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input id="chk-remember" type="checkbox" checked />
+          <span>Keep me signed in</span>
+        </label>
+
+        <div id="auth-msg" class="status-msg" role="alert"></div>
+
+        <button id="btn-auth-submit" class="btn-pill-primary" type="submit">Sign in</button>
+      </form>
+    </div>
+
+    <!-- VIEW 2: First-Time Profile Setup (shown only if user has no profile yet) -->
+    <div id="view-onboarding" class="auth-card hidden">
+      <h1 class="auth-title">Set up your profile</h1>
+      <p class="auth-sub">Pick your display name and unique handle. You start with <strong>$10,000</strong>.</p>
+
+      <form id="onboarding-form" novalidate>
+        <div class="field">
+          <label for="inp-name">Display name</label>
+          <input
+            id="inp-name"
+            type="text"
+            maxlength="24"
+            required
+            placeholder="How friends know you"
+          />
+        </div>
+
+        <div class="field">
+          <label for="inp-username">Username</label>
+          <input
+            id="inp-username"
+            type="text"
+            minlength="3"
+            maxlength="16"
+            required
+            placeholder="e.g. haziq_01"
+          />
+        </div>
+
+        <div id="user-check" class="status-msg"></div>
+
+        <button id="btn-save-profile" class="btn-pill-primary" type="submit">Continue</button>
+        <button id="btn-onboard-logout" class="btn-pill-ghost" type="button">Switch account</button>
+      </form>
+    </div>
+
+  </div>
+</div>
