@@ -106,6 +106,7 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
+  transform : scale(1.1);
 }
 
 /* Minimal geometric placeholder mark until final logo is added */
