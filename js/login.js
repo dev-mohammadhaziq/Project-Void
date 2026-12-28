@@ -1,6 +1,6 @@
 import { sb } from './supabase.js';
 
-const GOOGLE_CLIENT_ID = '429874784825-qf0nsce4ceruu7i5q9j79hhg0d08kml3.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = '429874784825-qf0nsce4ceruu715q9j79hhg0d08kml3.apps.googleusercontent.com';
 const USER_REGEX = /^[a-z0-9_]{3,16}$/;
 
 const EYE_OPEN_SVG = `
@@ -118,7 +118,6 @@ async function mountGoogleButton(container, forceReload = false) {
 
   const seq = ++googleMountSeq;
 
-  // crypto.subtle requires HTTPS or localhost
   if (!window.crypto?.subtle) {
     wrap.innerHTML = `<span class="muted" style="font-size:0.82rem;">Google Sign-In activates on your live HTTPS link</span>`;
     return;
@@ -157,7 +156,6 @@ async function mountGoogleButton(container, forceReload = false) {
       msg.className = 'status-msg';
       msg.textContent = 'Signing in with Google...';
       try {
-        localStorage.removeItem('void_ephemeral');
         const { error } = await sb.auth.signInWithIdToken({
           provider: 'google',
           token: response.credential,
@@ -203,12 +201,9 @@ export function bindLoginEvents(container) {
   const inpId = container.querySelector('#inp-id');
   const inpPass = container.querySelector('#inp-pass');
   const btnTogglePass = container.querySelector('#btn-toggle-pass');
-  const rememberRow = container.querySelector('.remember-row');
-  const chkRemember = container.querySelector('#chk-remember');
   const authMsg = container.querySelector('#auth-msg');
   const btnAuthSubmit = container.querySelector('#btn-auth-submit');
 
-  // Toggle between Sign in and Join now
   btnToggleMode.addEventListener('click', () => {
     authMode = authMode === 'login' ? 'signup' : 'login';
     authMsg.className = 'status-msg';
@@ -224,7 +219,6 @@ export function bindLoginEvents(container) {
       inpId.placeholder = 'username or you@email.com';
       inpPass.autocomplete = 'current-password';
       btnAuthSubmit.textContent = 'Sign in';
-      rememberRow.classList.remove('hidden');
     } else {
       heading.textContent = 'Create account';
       switchText.textContent = 'Already have an account?';
@@ -235,16 +229,13 @@ export function bindLoginEvents(container) {
       inpId.placeholder = 'you@email.com';
       inpPass.autocomplete = 'new-password';
       btnAuthSubmit.textContent = 'Join now';
-      rememberRow.classList.add('hidden');
     }
   });
 
-  // Show / Hide password eye button
   btnTogglePass.addEventListener('click', () => {
     setPasswordVisibility(inpPass, btnTogglePass, inpPass.type === 'password');
   });
 
-  // Email / Username Sign In & Sign Up
   authForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const identifier = inpId.value.trim();
@@ -272,7 +263,6 @@ export function bindLoginEvents(container) {
 
     try {
       if (authMode === 'signup') {
-        localStorage.removeItem('void_ephemeral');
         const { data, error } = await sb.auth.signUp({ email: identifier, password });
         if (error) throw error;
         if (!data.session) {
@@ -290,13 +280,6 @@ export function bindLoginEvents(container) {
           email = found;
         }
 
-        if (chkRemember.checked) {
-          localStorage.removeItem('void_ephemeral');
-        } else {
-          localStorage.setItem('void_ephemeral', '1');
-          sessionStorage.setItem('void_alive', '1');
-        }
-
         const { error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
@@ -308,7 +291,6 @@ export function bindLoginEvents(container) {
     }
   });
 
-  // First-time Onboarding Profile Form
   const inpName = container.querySelector('#inp-name');
   const inpUser = container.querySelector('#inp-username');
   const checkMsg = container.querySelector('#user-check');
@@ -317,7 +299,6 @@ export function bindLoginEvents(container) {
   attachUsernameChecker(inpUser, checkMsg);
 
   container.querySelector('#btn-onboard-logout').addEventListener('click', async () => {
-    localStorage.removeItem('void_ephemeral');
     await sb.auth.signOut();
   });
 

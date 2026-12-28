@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#060913" />
-  <title>Project Void</title>
+  <meta name="theme-color" content="#ffffff" />
+  <title>Void</title>
 
   <!-- Core & Page Styles -->
   <link rel="stylesheet" href="css/global.css" />
@@ -16,20 +16,24 @@
 </head>
 <body>
 
-  <!-- Subtle animated bluish-black void backdrop -->
+  <!-- Extremely faint moving cosmic-tinted backdrop -->
   <div class="void-bg" aria-hidden="true"></div>
 
-  <!-- Manual PWA Update Banner (activated in Turn 4) -->
+  <!-- Manual PWA Update Banner -->
   <div id="update-banner" class="update-banner hidden">
     <span>New update ready</span>
     <button id="btn-apply-update" type="button">Update</button>
   </div>
 
-  <!-- 1. Boot Splash (prevents flash while checking saved session) -->
+  <!-- 1. Boot Splash -->
   <div id="screen-splash" class="screen active">
     <div class="splash-mark">
+      <div class="brand-logo brand-logo-lg" aria-hidden="true">
+        <!-- Drop your <img src="assets/logo.png" alt="Void" /> here later -->
+        <span class="logo-mark"></span>
+      </div>
       <div class="spinner"></div>
-      <span>Project Void</span>
+      <span>Void</span>
     </div>
   </div>
 
@@ -39,7 +43,13 @@
   <!-- 3. Main App Shell (separate pages load into #tab-stage in 0ms) -->
   <div id="screen-app" class="screen">
     <header class="topbar">
-      <div class="brand" id="secret-logo">Project Void</div>
+      <div class="brand" id="secret-logo">
+        <span class="brand-logo brand-logo-sm" aria-hidden="true">
+          <!-- Drop your <img src="assets/logo.png" alt="Void" /> here later -->
+          <span class="logo-mark"></span>
+        </span>
+        <span>Void</span>
+      </div>
       <div class="user-pill">
         <span id="hdr-cash">$0</span>
         <button id="btn-edit-profile" class="icon-btn" type="button" title="Edit Profile">Edit</button>

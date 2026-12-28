@@ -21,7 +21,6 @@ let activeScreen = 'splash';
 let activeAuthView = null;
 let routeQueue = Promise.resolve();
 
-// Reusable 0ms page loader (caches separate pages/*.html files in memory)
 export async function loadPage(path, container) {
   if (!pageCache.has(path)) {
     const res = await fetch(path);
@@ -38,7 +37,6 @@ function showScreen(name) {
   });
 }
 
-// Single-flight loader: prevents concurrent boot events from injecting HTML twice
 function ensureLoginPageLoaded() {
   if (!authPagePromise) {
     authPagePromise = (async () => {
@@ -79,7 +77,13 @@ function renderPlaceholderTabs(profile) {
 
   const marketDesc = document.getElementById('tab-market-desc');
   if (marketDesc) {
-    marketDesc.textContent = `Signed in as ${profile.display_name} (@${profile.username}). Live charts plug in here.`; } }  function updateProfileUI(profile) { currentProfile = profile; document.getElementById('hdr-cash').textContent = `$${Number(profile.cash_balance).toLocaleString()}`;
+    marketDesc.textContent = `Signed in as ${profile.display_name} (@${profile.username}). Live charts plug in here.`;
+  }
+}
+
+function updateProfileUI(profile) {
+  currentProfile = profile;
+  document.getElementById('hdr-cash').textContent = `$${Number(profile.cash_balance).toLocaleString()}`;
   renderPlaceholderTabs(profile);
 }
 
@@ -94,10 +98,8 @@ async function routeUser(session) {
     currentProfile = null;
     await ensureLoginPageLoaded();
 
-    // Avoid redundant re-mount if login screen is already active
     if (activeScreen === 'auth' && activeAuthView === 'login') return;
 
-    // Show auth screen FIRST so Google button measures real container width
     showScreen('auth');
     activeAuthView = 'login';
     showAuthView(screens.auth);
@@ -131,7 +133,6 @@ async function routeUser(session) {
   }
 }
 
-// Instant 0ms tab switcher
 document.querySelectorAll('.nav-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     if (navigator.vibrate) navigator.vibrate(10);
@@ -147,7 +148,6 @@ document.getElementById('btn-edit-profile').addEventListener('click', () => {
 });
 
 document.getElementById('btn-logout').addEventListener('click', async () => {
-  localStorage.removeItem('void_ephemeral');
   await sb.auth.signOut();
 });
 
@@ -160,7 +160,6 @@ function showBootError(err) {
   }
 }
 
-// Serialize all route calls so overlapping auth events never race
 function safeRoute(session) {
   routeQueue = routeQueue
     .then(() => routeUser(session))
@@ -173,11 +172,6 @@ function safeRoute(session) {
 
 async function boot() {
   try {
-    if (localStorage.getItem('void_ephemeral') === '1' && !sessionStorage.getItem('void_alive')) {
-      localStorage.removeItem('void_ephemeral');
-      await sb.auth.signOut();
-    }
-
     sb.auth.onAuthStateChange((_event, session) => {
       setTimeout(() => safeRoute(session), 0);
     });
