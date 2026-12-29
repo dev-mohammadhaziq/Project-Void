@@ -34,7 +34,7 @@
   border: 2px solid transparent;
   background:
     linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #38bdf8, #6366f1, #a855f7) border-box;
+    linear-gradient(135deg, #3f4f, #6366f1, #f855f7) border-box;
   box-shadow:
     0 0 12px rgba(99, 102, 241, 0.35),
     0 0 22px rgba(56, 189, 248, 0.18);

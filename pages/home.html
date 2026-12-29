@@ -1,0 +1,373 @@
+<div class="home-page" id="home-page">
+
+  <!-- 1. Top Header Bar (Matches Reference Top Bar) -->
+  <header class="home-topbar">
+    <div class="home-brand">
+      <span class="home-brand-title">Void</span>
+      <span class="home-brand-year">2026</span>
+    </div>
+
+    <div class="home-top-actions">
+      <button
+        type="button"
+        id="btn-home-pass"
+        class="home-circle-btn"
+        aria-label="My Void ID card"
+        title="My Void Pass"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="6" height="6" rx="1"></rect>
+          <rect x="15" y="3" width="6" height="6" rx="1"></rect>
+          <rect x="3" y="15" width="6" height="6" rx="1"></rect>
+          <path d="M15 15h2v2h-2z"></path>
+          <path d="M19 15h2v2h-2z"></path>
+          <path d="M15 19h2v2h-2z"></path>
+          <path d="M19 19h2v2h-2z"></path>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="btn-home-logout"
+        class="home-circle-btn"
+        aria-label="Sign out"
+        title="Sign Out"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Welcome Hero Heading -->
+  <section class="home-hero" aria-label="Welcome">
+    <h1 class="home-welcome">
+      <span>Welcome to</span>
+      <span class="home-welcome-pill">Void</span>
+    </h1>
+  </section>
+
+  <!-- 3. Main White Profile + Quick Actions Card -->
+  <section class="home-profile-card" aria-label="Your profile">
+    <div class="home-profile-top">
+
+      <!-- Editable Profile Picture (PFP) -->
+      <div class="home-avatar-wrap">
+        <button
+          type="button"
+          id="btn-home-edit-pfp"
+          class="home-avatar-btn"
+          aria-label="Edit profile picture"
+          title="Change profile photo"
+        >
+          <span class="home-avatar-ring">
+            <img
+              id="home-avatar-img"
+              class="home-avatar-img hidden"
+              alt="Your profile picture"
+            />
+            <span id="home-avatar-fallback" class="home-avatar-fallback" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="100%" height="100%" fill="none">
+                <circle cx="40" cy="40" r="40" fill="#d9edf7"></circle>
+                <path d="M40 43c8.284 0 15-6.716 15-15S48.284 13 40 13s-15 6.716-15 15 6.716 15 15 15z" fill="#e2b49a"></path>
+                <path d="M25 27c0-9 6.5-15 15-15s15 6 15 15c-2.5-5-7.5-7-15-7s-12.5 2-15 7z" fill="#2c2523"></path>
+                <path d="M16 71c2.5-12.5 12-20 24-20s21.5 7.5 24 20c-6.8 5.6-15 9-24 9s-17.2-3.4-24-9z" fill="#2b6cb0"></path>
+              </svg>
+            </span>
+          </span>
+
+          <!-- Bottom-right Edit Badge (Matches Reference Dot Position) -->
+          <span class="home-avatar-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Hidden file picker for PFP upload -->
+        <input
+          type="file"
+          id="home-pfp-input"
+          accept="image/png, image/jpeg, image/webp"
+          hidden
+        />
+      </div>
+
+      <!-- Profile Details Column -->
+      <div class="home-profile-info">
+        <div class="home-name-row">
+          <h2 id="home-display-name" class="home-display-name">Loading...</h2>
+          <button
+            type="button"
+            id="btn-home-inline-edit"
+            class="home-inline-edit-btn"
+            aria-label="Edit profile"
+            title="Edit Profile"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <p id="home-username" class="home-meta-line home-meta-handle">@username</p>
+        <p class="home-meta-line">
+          Balance: <strong id="home-cash" class="home-meta-strong">$0.00</strong>
+        </p>
+        <p class="home-meta-line">
+          Status: <span id="home-role">Member</span>
+          <span class="home-meta-sep" aria-hidden="true">·</span>
+          Rank <span id="home-rank">#—</span>
+        </p>
+        <p id="home-bio" class="home-meta-line home-meta-bio">Tap edit to add a status line</p>
+      </div>
+
+    </div>
+
+    <!-- 4 Circular Quick Actions Inside Profile Card -->
+    <div class="home-quick-actions" role="group" aria-label="Quick profile actions">
+      <button type="button" class="home-quick-btn" data-home-action="edit-profile">
+        <span class="home-quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <span class="home-quick-label">Edit</span>
+      </button>
+
+      <button type="button" class="home-quick-btn" data-home-action="open-portfolio">
+        <span class="home-quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            <line x1="12" y1="12" x2="12" y2="16"></line>
+            <line x1="10" y1="14" x2="14" y2="14"></line>
+          </svg>
+        </span>
+        <span class="home-quick-label">Portfolio</span>
+      </button>
+
+      <button type="button" class="home-quick-btn" data-home-action="open-leaderboard">
+        <span class="home-quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+        </span>
+        <span class="home-quick-label">Ranks</span>
+      </button>
+
+      <button type="button" class="home-quick-btn" data-home-action="open-perks">
+        <span class="home-quick-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </span>
+        <span class="home-quick-label">Perks</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Main Navigation Hub (Yellow Cards Grid) -->
+  <section class="home-hub" aria-labelledby="home-hub-heading">
+    <div class="home-section-head">
+      <h3 id="home-hub-heading" class="home-section-title">Explore Void</h3>
+      <span id="home-market-status" class="home-live-pill">
+        <span class="home-live-dot" aria-hidden="true"></span>
+        <span>Live</span>
+      </span>
+    </div>
+
+    <div class="home-nav-grid">
+      <!-- Yellow Card 1: Stock Market -->
+      <button type="button" class="home-nav-card" data-nav-tab="tab-market">
+        <span class="home-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
+          </svg>
+        </span>
+        <span class="home-nav-copy">
+          <span class="home-nav-title">Stocks</span>
+          <span class="home-nav-sub">Trade live tickers</span>
+        </span>
+      </button>
+
+      <!-- Yellow Card 2: Side Quests -->
+      <button type="button" class="home-nav-card" data-nav-tab="tab-quests">
+        <span class="home-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="5"></circle>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="home-nav-copy">
+          <span class="home-nav-title">Side Quests</span>
+          <span class="home-nav-sub">Claim bounties</span>
+        </span>
+      </button>
+
+      <!-- Yellow Card 3: Daily Prompt -->
+      <button type="button" class="home-nav-card" data-nav-tab="tab-prompt">
+        <span class="home-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </span>
+        <span class="home-nav-copy">
+          <span class="home-nav-title">Daily Prompt</span>
+          <span class="home-nav-sub">Answer &amp; unlock</span>
+        </span>
+      </button>
+
+      <!-- Yellow Card 4: Disposable Camera -->
+      <button type="button" class="home-nav-card" data-nav-tab="tab-camera">
+        <span class="home-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </span>
+        <span class="home-nav-copy">
+          <span class="home-nav-title">Film Roll</span>
+          <span class="home-nav-sub">Develops Sunday</span>
+        </span>
+      </button>
+
+      <!-- Yellow Card 5 (Wide): Time Capsules -->
+      <button type="button" class="home-nav-card home-nav-card--wide" data-nav-tab="tab-vault">
+        <span class="home-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <span class="home-nav-copy">
+          <span class="home-nav-title">Time Capsules</span>
+          <span class="home-nav-sub">Locked group vault &amp; predictions</span>
+        </span>
+        <span class="home-nav-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 5. Edit Profile & PFP Sheet (Self-Contained Overlay) -->
+  <div
+    id="home-edit-sheet"
+    class="home-sheet hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="home-edit-title"
+  >
+    <div class="home-sheet-backdrop" data-close-sheet></div>
+
+    <div class="home-sheet-panel">
+      <div class="home-sheet-handle" aria-hidden="true"></div>
+
+      <div class="home-sheet-header">
+        <h2 id="home-edit-title" class="home-sheet-title">Edit profile</h2>
+        <button
+          type="button"
+          class="home-sheet-close"
+          data-close-sheet
+          aria-label="Close edit profile"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- PFP Editor Controls -->
+      <div class="home-pfp-editor">
+        <div class="home-pfp-preview-wrap">
+          <img id="home-edit-pfp-preview" class="home-avatar-img hidden" alt="Profile picture preview" />
+          <span id="home-edit-pfp-fallback" class="home-avatar-fallback" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="100%" height="100%" fill="none">
+              <circle cx="40" cy="40" r="40" fill="#d9edf7"></circle>
+              <path d="M40 43c8.284 0 15-6.716 15-15S48.284 13 40 13s-15 6.716-15 15 6.716 15 15 15z" fill="#e2b49a"></path>
+              <path d="M25 27c0-9 6.5-15 15-15s15 6 15 15c-2.5-5-7.5-7-15-7s-12.5 2-15 7z" fill="#2c2523"></path>
+              <path d="M16 71c2.5-12.5 12-20 24-20s21.5 7.5 24 20c-6.8 5.6-15 9-24 9s-17.2-3.4-24-9z" fill="#2b6cb0"></path>
+            </svg>
+          </span>
+        </div>
+
+        <div class="home-pfp-actions">
+          <button type="button" id="btn-home-upload-pfp" class="home-pill-btn home-pill-btn--yellow">
+            Change photo
+          </button>
+          <button type="button" id="btn-home-remove-pfp" class="home-pill-btn home-pill-btn--ghost hidden">
+            Remove
+          </button>
+        </div>
+      </div>
+
+      <!-- Profile Text Fields -->
+      <form id="home-edit-form" class="home-edit-form" novalidate>
+        <div class="home-field">
+          <label for="home-edit-name">Display name</label>
+          <input
+            id="home-edit-name"
+            type="text"
+            maxlength="24"
+            required
+            placeholder="Your name"
+          />
+        </div>
+
+        <div class="home-field">
+          <label for="home-edit-username">Username</label>
+          <input
+            id="home-edit-username"
+            type="text"
+            minlength="3"
+            maxlength="16"
+            required
+            placeholder="e.g. haziq_01"
+          />
+          <div id="home-user-check" class="home-field-msg"></div>
+        </div>
+
+        <div class="home-field">
+          <label for="home-edit-bio">Status / Bio</label>
+          <input
+            id="home-edit-bio"
+            type="text"
+            maxlength="60"
+            placeholder="Short vibe or status..."
+          />
+        </div>
+
+        <div id="home-edit-msg" class="home-field-msg" role="alert"></div>
+
+        <div class="home-sheet-footer">
+          <button type="button" class="home-pill-btn home-pill-btn--ghost" data-close-sheet>
+            Cancel
+          </button>
+          <button type="submit" id="btn-home-save-profile" class="home-pill-btn home-pill-btn--dark">
+            Save changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>

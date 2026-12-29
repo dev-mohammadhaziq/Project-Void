@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#f4f5f2" />
   <title>Void</title>
 
   <!-- Core & Page Styles -->
   <link rel="stylesheet" href="css/global.css" />
   <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/home.css" />
 
   <!-- Supabase & Native Google Identity Services -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -16,7 +17,7 @@
 </head>
 <body>
 
-  <!-- Extremely faint moving cosmic-tinted backdrop -->
+  <!-- Subtle drifting universe-tint backdrop -->
   <div class="void-bg" aria-hidden="true"></div>
 
   <!-- Manual PWA Update Banner -->
@@ -28,8 +29,7 @@
   <!-- 1. Boot Splash -->
   <div id="screen-splash" class="screen active">
     <div class="splash-mark">
-      <div class="brand-logo brand-logo-lg" aria-hidden="true">
-        <!-- Drop your <img src="assets/logo.png" alt="Void" /> here later -->
+      <div class="brand-logo" aria-label="Void logo">
         <img src="assets/logo.png" alt="Void" />
       </div>
       <div class="spinner"></div>
@@ -37,44 +37,65 @@
     </div>
   </div>
 
-  <!-- 2. Auth Container (pages/login.html loads cleanly in here) -->
+  <!-- 2. Auth Container (pages/login.html loads here) -->
   <section id="screen-auth" class="screen"></section>
 
-  <!-- 3. Main App Shell (separate pages load into #tab-stage in 0ms) -->
+  <!-- 3. Main App Shell (0ms instant tab switching) -->
   <div id="screen-app" class="screen">
-    <header class="topbar">
-      <div class="brand" id="secret-logo">
-        <span class="brand-logo brand-logo-sm" aria-hidden="true">
-          <!-- Drop your <img src="assets/logo.png" alt="Void" /> here later -->
-          <img src="assets/logo.png" alt="Void" />
-        </span>
-        <span>Void</span>
-      </div>
-      <div class="user-pill">
-        <span id="hdr-cash">$0</span>
-        <button id="btn-edit-profile" class="icon-btn" type="button" title="Edit Profile">Edit</button>
-        <button id="btn-logout" class="icon-btn" type="button" title="Sign Out">Exit</button>
-      </div>
-    </header>
-
     <main id="tab-stage" class="tab-container">
-      <section id="tab-market" class="tab-panel active"></section>
+      <section id="tab-home" class="tab-panel active"></section>
+      <section id="tab-market" class="tab-panel"></section>
       <section id="tab-quests" class="tab-panel"></section>
       <section id="tab-prompt" class="tab-panel"></section>
       <section id="tab-camera" class="tab-panel"></section>
       <section id="tab-vault" class="tab-panel"></section>
     </main>
 
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="tab-market">Market</button>
-      <button class="nav-btn" data-tab="tab-quests">Quests</button>
-      <button class="nav-btn" data-tab="tab-prompt">Prompt</button>
-      <button class="nav-btn" data-tab="tab-camera">Cam</button>
-      <button class="nav-btn" data-tab="tab-vault">Vault</button>
+    <!-- Floating White Pill Bottom Bar (Matches Reference) -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button type="button" class="nav-btn active" data-tab="tab-home" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span class="nav-label">Home</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="tab-market" aria-label="Stocks">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+        <span class="nav-label">Stocks</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="tab-quests" aria-label="Side Quests">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="5"></circle>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span class="nav-label">Quests</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="tab-prompt" aria-label="Daily Prompt">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span class="nav-label">Prompt</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="tab-camera" aria-label="Film Roll">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+        <span class="nav-label">Film</span>
+      </button>
     </nav>
   </div>
 
-  <!-- Shared Modal Root (Edit Profile & future popups) -->
+  <!-- Shared Modal Root -->
   <div id="modal-root" class="modal hidden"></div>
 
   <script type="module" src="js/app.js"></script>

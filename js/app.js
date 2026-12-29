@@ -2,9 +2,12 @@ import { sb } from './supabase.js';
 import {
   bindLoginEvents,
   showAuthView,
-  showOnboardingView,
-  openEditProfileModal
+  showOnboardingView
 } from './login.js';
+import {
+  bindHomeEvents,
+  renderHomeProfile
+} from './home.js';
 
 const screens = {
   splash: document.getElementById('screen-splash'),
@@ -12,15 +15,18 @@ const screens = {
   app: document.getElementById('screen-app')
 };
 
-const modalRoot = document.getElementById('modal-root');
+const tabStage = document.getElementById('tab-stage');
+const homePanel = document.getElementById('tab-home');
 const pageCache = new Map();
 
 let authPagePromise = null;
+let homePagePromise = null;
 let currentProfile = null;
 let activeScreen = 'splash';
 let activeAuthView = null;
 let routeQueue = Promise.resolve();
 
+// Reusable 0ms page loader (caches separate pages/*.html files in memory)
 export async function loadPage(path, container) {
   if (!pageCache.has(path)) {
     const res = await fetch(path);
@@ -37,6 +43,31 @@ function showScreen(name) {
   });
 }
 
+function switchTab(tabId) {
+  const targetPanel = document.getElementById(tabId);
+  if (!targetPanel) return;
+
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tab === tabId);
+  });
+
+  document.querySelectorAll('.tab-panel').forEach((panel) => {
+    panel.classList.toggle('active', panel.id === tabId);
+  });
+
+  if (tabStage) tabStage.scrollTop = 0;
+}
+
+async function handleLogout() {
+  await sb.auth.signOut();
+}
+
+function handleProfileUpdated(updatedProfile) {
+  currentProfile = updatedProfile;
+  renderPlaceholderTabs(updatedProfile);
+}
+
+// Single-flight loader for pages/login.html
 function ensureLoginPageLoaded() {
   if (!authPagePromise) {
     authPagePromise = (async () => {
@@ -53,22 +84,70 @@ function ensureLoginPageLoaded() {
   return authPagePromise;
 }
 
+// Single-flight loader for pages/home.html
+function ensureHomePageLoaded() {
+  if (!homePagePromise) {
+    homePagePromise = (async () => {
+      await loadPage('pages/home.html', homePanel);
+      if (!homePanel.querySelector('#home-page')) {
+        throw new Error('pages/home.html is empty or not found.');
+      }
+      bindHomeEvents(homePanel, {
+        onNavigate: switchTab,
+        onProfileUpdated: handleProfileUpdated,
+        onLogout: handleLogout
+      });
+    })().catch((err) => {
+      homePagePromise = null;
+      throw err;
+    });
+  }
+  return homePagePromise;
+}
+
+// Clean light-theme placeholders for upcoming modules until we build each page
 function renderPlaceholderTabs(profile) {
   const tabs = {
-    'tab-market': { title: 'Market Exchange', desc: `Signed in as ${profile.display_name} (@${profile.username}). Live charts plug in here.` },
-    'tab-quests': { title: 'Side Quests', desc: 'Group bounties and proof voting plug in here.' },
-    'tab-prompt': { title: 'Daily Prompt', desc: 'Today’s group prompt plugs in here.' },
-    'tab-camera': { title: 'Disposable Camera', desc: 'Weekly Sunday film roll plugs in here.' },
-    'tab-vault':  { title: 'Time Capsules', desc: 'Locked friend-group vault plugs in here.' }
+    'tab-market': {
+      badge: 'Stocks',
+      title: 'Void Stock Exchange',
+      desc: `Signed in as ${profile.display_name} (@${profile.username}). Live charts, tickers, and portfolio trading will plug in here.`
+    },
+    'tab-quests': {
+      badge: 'Side Quests',
+      title: 'Group Bounties',
+      desc: 'Post challenges, submit proof, and vote to award Void cash bounties.'
+    },
+    'tab-prompt': {
+      badge: 'Daily Prompt',
+      title: 'Today’s Drop',
+      desc: 'Answer the daily prompt to unlock everyone else’s responses.'
+    },
+    'tab-camera': {
+      badge: 'Film Roll',
+      title: 'Disposable Camera',
+      desc: 'Snap moments through the week — the shared roll develops every Sunday.'
+    },
+    'tab-vault': {
+      badge: 'Time Capsules',
+      title: 'Locked Group Vault',
+      desc: 'Seal predictions and memories that unlock together on a future date.'
+    }
   };
 
   Object.entries(tabs).forEach(([id, info]) => {
     const panel = document.getElementById(id);
+    if (!panel) return;
+
     if (!panel.dataset.mounted) {
       panel.innerHTML = `
-        <div class="card">
-          <h3 style="margin-bottom:8px;">${info.title}</h3>
-          <p class="muted" id="${id}-desc">${info.desc}</p>
+        <div class="subpage-wrap">
+          <button type="button" class="subpage-back" data-go-home>← Back to Home</button>
+          <div class="subpage-card">
+            <span class="subpage-badge">${info.badge}</span>
+            <h2>${info.title}</h2>
+            <p id="${id}-desc">${info.desc}</p>
+          </div>
         </div>
       `;
       panel.dataset.mounted = '1';
@@ -77,19 +156,18 @@ function renderPlaceholderTabs(profile) {
 
   const marketDesc = document.getElementById('tab-market-desc');
   if (marketDesc) {
-    marketDesc.textContent = `Signed in as ${profile.display_name} (@${profile.username}). Live charts plug in here.`;
+    marketDesc.textContent = `Signed in as ${profile.display_name} (@${profile.username}). Live charts, tickers, and portfolio trading will plug in here.`;
   }
 }
 
-function updateProfileUI(profile) {
-  currentProfile = profile;
-  document.getElementById('hdr-cash').textContent = `$${Number(profile.cash_balance).toLocaleString()}`;
-  renderPlaceholderTabs(profile);
-}
-
-function enterApp(profile) {
+async function enterApp(profile) {
   activeAuthView = null;
-  updateProfileUI(profile);
+  currentProfile = profile;
+
+  await ensureHomePageLoaded();
+  renderHomeProfile(homePanel, profile);
+  renderPlaceholderTabs(profile);
+  switchTab('tab-home');
   showScreen('app');
 }
 
@@ -127,28 +205,31 @@ async function routeUser(session) {
     await ensureLoginPageLoaded();
     showScreen('auth');
     activeAuthView = 'onboarding';
-    showOnboardingView(screens.auth, session.user, enterApp);
+    showOnboardingView(screens.auth, session.user, (newProfile) => {
+      enterApp(newProfile).catch((err) => {
+        console.error(err);
+        showBootError(err);
+      });
+    });
   } else {
-    enterApp(profile);
+    await enterApp(profile);
   }
 }
 
+// Instant 0ms bottom-nav switcher
 document.querySelectorAll('.nav-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     if (navigator.vibrate) navigator.vibrate(10);
-    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.tab).classList.add('active');
+    switchTab(btn.dataset.tab);
   });
 });
 
-document.getElementById('btn-edit-profile').addEventListener('click', () => {
-  if (currentProfile) openEditProfileModal(modalRoot, currentProfile, updateProfileUI);
-});
-
-document.getElementById('btn-logout').addEventListener('click', async () => {
-  await sb.auth.signOut();
+// Delegated "Back to Home" button on placeholder tabs
+tabStage?.addEventListener('click', (e) => {
+  if (e.target.closest('[data-go-home]')) {
+    if (navigator.vibrate) navigator.vibrate(8);
+    switchTab('tab-home');
+  }
 });
 
 function showBootError(err) {
@@ -160,6 +241,7 @@ function showBootError(err) {
   }
 }
 
+// Serialize all route calls so overlapping auth events never race
 function safeRoute(session) {
   routeQueue = routeQueue
     .then(() => routeUser(session))
