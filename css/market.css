@@ -1,0 +1,1108 @@
+/* =========================================================
+   VOID — Stocks Hub (css/market.css)
+   Matches reference layout + Home page light minimal theme
+   ========================================================= */
+
+.mkt-page {
+  --mkt-canvas: #f4f5f2;
+  --mkt-surface: #ffffff;
+  --mkt-surface-soft: #f3f4f6;
+  --mkt-surface-tint: #f8f9fa;
+  --mkt-ink: #16181d;
+  --mkt-ink-soft: #5f6672;
+  --mkt-ink-muted: #7c8491;
+
+  --mkt-yellow-pill: #ffe031;
+  --mkt-yellow-light: #ffec5c;
+  --mkt-yellow-deep: #ffd11a;
+  --mkt-lavender-start: #ede7ff;
+  --mkt-lavender-end: #dfd5ff;
+  --mkt-lavender-ink: #4c1d95;
+
+  --mkt-dark-pill: #2a2d34;
+  --mkt-up: #059669;
+  --mkt-up-bg: rgba(5, 150, 105, 0.11);
+  --mkt-down: #e11d48;
+  --mkt-down-bg: rgba(225, 29, 72, 0.1);
+  --mkt-flat: #5f6672;
+  --mkt-flat-bg: #f1f3f5;
+
+  --mkt-border: rgba(22, 24, 29, 0.06);
+  --mkt-border-strong: rgba(22, 24, 29, 0.11);
+  --mkt-shadow-card: 0 10px 28px -12px rgba(22, 24, 29, 0.08),
+                     0 2px 8px rgba(22, 24, 29, 0.03);
+  --mkt-shadow-btn: 0 4px 12px rgba(22, 24, 29, 0.06);
+  --mkt-shadow-yellow: 0 6px 16px -6px rgba(217, 165, 0, 0.48),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+  min-height: 100%;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 18px calc(114px + env(safe-area-inset-bottom));
+  background: var(--mkt-canvas);
+  color: var(--mkt-ink);
+  font-family: var(--font-sans);
+}
+
+/* ---------------------------------------------------------
+   1. Top Header Bar
+   --------------------------------------------------------- */
+.mkt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mkt-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mkt-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-surface);
+  color: var(--mkt-ink);
+  box-shadow: var(--mkt-shadow-btn);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.mkt-circle-btn:active {
+  transform: scale(0.93);
+  background: var(--mkt-surface-soft);
+}
+
+.mkt-circle-btn[aria-expanded="true"] {
+  background: var(--mkt-dark-pill);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* ---------------------------------------------------------
+   2. Expandable Search Bar
+   --------------------------------------------------------- */
+.mkt-search-bar {
+  margin-bottom: 16px;
+  animation: mktSlideDown 160ms ease;
+}
+
+.mkt-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border-strong);
+  border-radius: 999px;
+  padding: 0 12px 0 16px;
+  box-shadow: var(--mkt-shadow-btn);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mkt-search-box:focus-within {
+  border-color: var(--mkt-ink);
+  box-shadow: 0 0 0 3px rgba(255, 224, 49, 0.35);
+}
+
+.mkt-search-icon {
+  color: var(--mkt-ink-muted);
+  flex-shrink: 0;
+}
+
+.mkt-search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 12px 10px;
+  color: var(--mkt-ink);
+  font-size: 16px; /* Prevents mobile Chrome zoom */
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+.mkt-search-box input::placeholder {
+  color: var(--mkt-ink-muted);
+}
+
+.mkt-search-clear {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--mkt-surface-soft);
+  color: var(--mkt-ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------
+   3. Soft Pastel Hero Banner (Matches Reference Banner)
+   --------------------------------------------------------- */
+.mkt-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 18px 20px 22px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--mkt-lavender-start) 0%, var(--mkt-lavender-end) 100%);
+  border: 1px solid rgba(109, 40, 217, 0.08);
+  box-shadow: 0 12px 26px -16px rgba(91, 33, 182, 0.32),
+              inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.mkt-hero-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.mkt-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--mkt-lavender-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  margin-bottom: 10px;
+}
+
+.mkt-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mkt-up);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+}
+
+.mkt-hero-title {
+  font-size: clamp(1.68rem, 6.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.08;
+  color: var(--mkt-ink);
+  margin-bottom: 8px;
+}
+
+.mkt-hero-sub {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(22, 24, 29, 0.64);
+}
+
+.mkt-hero-art {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: -2px;
+}
+
+/* ---------------------------------------------------------
+   4. Compact Portfolio Snapshot Strip
+   --------------------------------------------------------- */
+.mkt-wallet-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px 13px 16px;
+  border-radius: 22px;
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  box-shadow: var(--mkt-shadow-card);
+  margin-bottom: 16px;
+}
+
+.mkt-wallet-main {
+  min-width: 0;
+}
+
+.mkt-wallet-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--mkt-ink-muted);
+  margin-bottom: 2px;
+}
+
+.mkt-wallet-val-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.mkt-wallet-value {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--mkt-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-pnl-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-pnl-pill.is-up,
+.mkt-card-change.is-up {
+  background: var(--mkt-up-bg);
+  color: var(--mkt-up);
+}
+
+.mkt-pnl-pill.is-down,
+.mkt-card-change.is-down {
+  background: var(--mkt-down-bg);
+  color: var(--mkt-down);
+}
+
+.mkt-pnl-pill.is-flat,
+.mkt-card-change.is-flat {
+  background: var(--mkt-flat-bg);
+  color: var(--mkt-flat);
+}
+
+.mkt-wallet-meta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.mkt-mini-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.mkt-mini-stat span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--mkt-ink-muted);
+}
+
+.mkt-mini-stat strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mkt-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-refresh-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-surface-soft);
+  color: var(--mkt-ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.mkt-refresh-btn:active {
+  transform: scale(0.92);
+  color: var(--mkt-ink);
+}
+
+.mkt-refresh-btn.is-spinning svg {
+  animation: mktSpin 0.7s linear infinite;
+}
+
+/* ---------------------------------------------------------
+   5. Two-Tier Filter Pills (Sunny Yellow Primary + Charcoal Sub)
+   --------------------------------------------------------- */
+.mkt-filter-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mkt-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 2px 4px;
+  margin: 0 -2px;
+}
+
+.mkt-filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tier 1: Primary Pills (Matches Reference "All / Workshops / Talks" Row) */
+.mkt-tab-pill {
+  flex-shrink: 0;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-surface);
+  color: var(--mkt-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(22, 24, 29, 0.045);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.13s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mkt-tab-pill:active {
+  transform: scale(0.95);
+}
+
+.mkt-tab-pill.active {
+  background: linear-gradient(180deg, var(--mkt-yellow-light) 0%, var(--mkt-yellow-pill) 100%);
+  border-color: rgba(217, 165, 0, 0.18);
+  color: var(--mkt-ink);
+  font-weight: 700;
+  box-shadow: var(--mkt-shadow-yellow);
+}
+
+/* Tier 2: Award & Risk Chips (SOTW, SOTM, TOTW, TOTM, POTW, POTM...) */
+.mkt-sub-chip {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--mkt-border-strong);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--mkt-ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mkt-sub-chip:active {
+  transform: scale(0.95);
+}
+
+.mkt-sub-chip.active {
+  background: var(--mkt-dark-pill);
+  border-color: var(--mkt-dark-pill);
+  color: #ffffff;
+}
+
+.mkt-sub-chip--vol {
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.25);
+  background: rgba(255, 237, 213, 0.55);
+}
+
+.mkt-sub-chip--vol.active {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------
+   6. List Header + Sort Control
+   --------------------------------------------------------- */
+.mkt-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.mkt-list-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mkt-list-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+  color: var(--mkt-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mkt-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mkt-ink-soft);
+}
+
+.mkt-sort-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 28px 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--mkt-border-strong);
+  background:
+    var(--mkt-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f6672' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
+  color: var(--mkt-ink);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ---------------------------------------------------------
+   7. Loading Skeleton Cards
+   --------------------------------------------------------- */
+.mkt-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mkt-skeleton-card {
+  height: 112px;
+  border-radius: 24px;
+  background: linear-gradient(90deg, #ffffff 25%, #f0f1ee 50%, #ffffff 75%);
+  background-size: 200% 100%;
+  border: 1px solid var(--mkt-border);
+  animation: mktShimmer 1.3s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------
+   8. Wide Rectangular Stock Cards (Matches Reference Sketch)
+   --------------------------------------------------------- */
+.mkt-stock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mkt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 14px;
+  border-radius: 24px;
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  box-shadow: var(--mkt-shadow-card);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.mkt-card:active {
+  transform: scale(0.985);
+}
+
+.mkt-card:focus-visible {
+  outline: 2px solid var(--mkt-ink);
+  outline-offset: 2px;
+}
+
+/* Live price flash pulses */
+.mkt-card.flash-up {
+  animation: mktFlashUp 650ms ease;
+}
+
+.mkt-card.flash-down {
+  animation: mktFlashDown 650ms ease;
+}
+
+/* Top Row: Avatar + Name/Ticker | Price + % */
+.mkt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mkt-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mkt-card-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--mkt-lavender-start);
+  color: var(--mkt-lavender-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.mkt-card-avatar.is-student {
+  background: #ede7ff;
+  color: #5b21b6;
+}
+
+.mkt-card-avatar.is-teacher {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.mkt-card-avatar.is-player {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.mkt-card-avatar.is-volatile {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.mkt-card-names {
+  min-width: 0;
+  flex: 1;
+}
+
+.mkt-card-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.mkt-card-name {
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+  color: var(--mkt-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mkt-card-ticker {
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mkt-ink-muted);
+  letter-spacing: 0.2px;
+}
+
+.mkt-card-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--mkt-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mkt-card-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mkt-card-price {
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--mkt-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-card-change {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom Row: SOTW/TOTM Tag (Bottom-Left) | Sparkline + Star */
+.mkt-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(22, 24, 29, 0.055);
+}
+
+.mkt-card-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mkt-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff176 0%, var(--mkt-yellow-pill) 100%);
+  color: var(--mkt-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+}
+
+.mkt-card-tag.is-otm {
+  background: var(--mkt-lavender-start);
+  color: var(--mkt-lavender-ink);
+}
+
+.mkt-card-vol {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.13);
+  color: #b45309;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.mkt-card-owned {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--mkt-dark-pill);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-card-tail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mkt-card-spark {
+  width: 78px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mkt-card-spark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.mkt-star-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-surface-soft);
+  color: var(--mkt-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.mkt-star-btn:active {
+  transform: scale(0.9);
+}
+
+.mkt-star-btn.is-saved {
+  background: rgba(255, 224, 49, 0.28);
+  border-color: rgba(217, 165, 0, 0.32);
+  color: #ca8a04;
+}
+
+.mkt-star-btn.is-saved svg {
+  fill: #facc15;
+  stroke: #ca8a04;
+}
+
+/* ---------------------------------------------------------
+   9. Empty State Card (Matches Reference White Rounded Card)
+   --------------------------------------------------------- */
+.mkt-empty {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: 26px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: var(--mkt-shadow-card);
+}
+
+.mkt-empty-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--mkt-ink);
+  margin-bottom: 6px;
+}
+
+.mkt-empty-sub {
+  font-size: 0.84rem;
+  color: var(--mkt-ink-muted);
+  margin-bottom: 16px;
+}
+
+.mkt-pill-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.mkt-pill-btn:active {
+  transform: scale(0.96);
+}
+
+.mkt-pill-btn--dark {
+  background: var(--mkt-dark-pill);
+  color: #ffffff;
+}
+
+.mkt-pill-btn--yellow {
+  background: var(--mkt-yellow-pill);
+  color: var(--mkt-ink);
+}
+
+.mkt-pill-btn--ghost {
+  background: var(--mkt-surface-soft);
+  color: var(--mkt-ink-soft);
+}
+
+/* ---------------------------------------------------------
+   10. Single Reusable Stock Detail Mount Container
+   --------------------------------------------------------- */
+.mkt-detail-view {
+  min-height: 100%;
+  animation: mktFadeIn 150ms ease;
+}
+
+/* ---------------------------------------------------------
+   11. Bottom Sheets (My Holdings & Top Traders)
+   --------------------------------------------------------- */
+.mkt-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mkt-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: mktFadeIn 160ms ease;
+}
+
+.mkt-sheet-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  max-height: 82dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mkt-surface);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.14);
+  animation: mktSheetUp 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mkt-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: #d8dce3;
+  margin: 0 auto 14px;
+  flex-shrink: 0;
+}
+
+.mkt-sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.mkt-sheet-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--mkt-ink);
+}
+
+.mkt-sheet-sub {
+  font-size: 0.8rem;
+  color: var(--mkt-ink-muted);
+  margin-top: 2px;
+}
+
+.mkt-sheet-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--mkt-surface-soft);
+  color: var(--mkt-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.mkt-sheet-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.mkt-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: var(--mkt-canvas);
+  border: 1px solid var(--mkt-border);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+
+.mkt-sheet-row:active {
+  transform: scale(0.985);
+}
+
+.mkt-sheet-row.is-me {
+  background: rgba(255, 224, 49, 0.22);
+  border-color: rgba(217, 165, 0, 0.35);
+}
+
+.mkt-sheet-row-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.mkt-rank-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mkt-surface);
+  color: var(--mkt-ink);
+  border: 1px solid var(--mkt-border);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mkt-rank-badge.is-top1 {
+  background: var(--mkt-yellow-pill);
+  border-color: transparent;
+}
+
+.mkt-sheet-row-info {
+  min-width: 0;
+}
+
+.mkt-sheet-row-title {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--mkt-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mkt-sheet-row-meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--mkt-ink-muted);
+}
+
+.mkt-sheet-row-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.mkt-sheet-row-val {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--mkt-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-sheet-row-pnl {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mkt-sheet-row-pnl.is-up { color: var(--mkt-up); }
+.mkt-sheet-row-pnl.is-down { color: var(--mkt-down); }
+.mkt-sheet-row-pnl.is-flat { color: var(--mkt-ink-muted); }
+
+.mkt-sheet-empty {
+  padding: 26px 14px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--mkt-ink-muted);
+}
+
+/* ---------------------------------------------------------
+   12. Animations & Responsive Polishing
+   --------------------------------------------------------- */
+@keyframes mktFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mktSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mktSheetUp {
+  from { transform: translateY(28px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes mktShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes mktSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mktFlashUp {
+  0% { background: rgba(5, 150, 105, 0.14); }
+  100% { background: var(--mkt-surface); }
+}
+
+@keyframes mktFlashDown {
+  0% { background: rgba(225, 29, 72, 0.13); }
+  100% { background: var(--mkt-surface); }
+}
+
+@media (min-width: 600px) {
+  .mkt-sheet {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .mkt-sheet-panel {
+    border-radius: 28px;
+    padding: 18px 22px 22px;
+  }
+
+  .mkt-sheet-handle {
+    display: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .mkt-page {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .mkt-hero {
+    padding: 16px 14px 16px 18px;
+  }
+
+  .mkt-hero-art svg {
+    width: 86px;
+    height: 80px;
+  }
+
+  .mkt-wallet-meta {
+    gap: 8px;
+  }
+
+  .mkt-card-spark {
+    width: 62px;
+  }
+}

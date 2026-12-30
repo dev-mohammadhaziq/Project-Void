@@ -1,0 +1,371 @@
+<div class="mkt-page" id="mkt-page">
+
+  <!-- =========================================================
+       VIEW A: STOCKS HOME HUB (Matches Reference + Void Theme)
+       ========================================================= -->
+  <div id="mkt-hub-view" class="mkt-hub-view">
+
+    <!-- 1. Top Bar (Left Back Circle + Right Action Circles) -->
+    <header class="mkt-topbar">
+      <button
+        type="button"
+        id="btn-mkt-back"
+        class="mkt-circle-btn"
+        aria-label="Back to Home"
+        title="Back to Home"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <div class="mkt-top-actions">
+        <button
+          type="button"
+          id="btn-mkt-search"
+          class="mkt-circle-btn"
+          aria-label="Search stocks"
+          aria-expanded="false"
+          title="Search tickers"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="btn-mkt-portfolio"
+          class="mkt-circle-btn"
+          aria-label="My holdings"
+          title="My Holdings"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2.5"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="btn-mkt-ranks"
+          class="mkt-circle-btn"
+          aria-label="Top traders leaderboard"
+          title="Leaderboard"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Expandable Search Bar (Opens on Search Tap) -->
+    <div id="mkt-search-bar" class="mkt-search-bar hidden">
+      <div class="mkt-search-box">
+        <svg class="mkt-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+        </svg>
+        <input
+          id="mkt-search-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Search name, $ticker, SOTW, TOTM..."
+          aria-label="Search stocks"
+        />
+        <button
+          type="button"
+          id="btn-mkt-search-clear"
+          class="mkt-search-clear hidden"
+          aria-label="Clear search"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Soft Pastel Hero Banner (Reference Banner Style + Zero Image Files) -->
+    <section class="mkt-hero" aria-label="Void Stocks">
+      <div class="mkt-hero-copy">
+        <span id="mkt-status-badge" class="mkt-status-badge">
+          <span class="mkt-live-dot" aria-hidden="true"></span>
+          <span id="mkt-status-text">Live 24/7</span>
+        </span>
+        <h1 class="mkt-hero-title">Void<br />Stocks</h1>
+        <p class="mkt-hero-sub">Pick a card to view its chart</p>
+      </div>
+
+      <!-- Inline SVG Pastel Chart Emblem -->
+      <div class="mkt-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 112 104" width="104" height="96" fill="none">
+          <!-- Floating pastel dots -->
+          <circle cx="84" cy="14" r="4.5" fill="#c4b5fd"></circle>
+          <circle cx="67" cy="21" r="2.6" fill="#a78bfa"></circle>
+          <circle cx="96" cy="28" r="2.8" fill="#ffe031"></circle>
+          <!-- Soft base shadow -->
+          <ellipse cx="58" cy="92" rx="34" ry="6" fill="rgba(109, 40, 217, 0.14)"></ellipse>
+          <!-- Candlestick 1 -->
+          <line x1="28" y1="48" x2="28" y2="82" stroke="#6d28d9" stroke-width="3" stroke-linecap="round"></line>
+          <rect x="20" y="57" width="16" height="19" rx="6" fill="#c4b5fd"></rect>
+          <!-- Candlestick 2 -->
+          <line x1="54" y1="36" x2="54" y2="82" stroke="#5b21b6" stroke-width="3" stroke-linecap="round"></line>
+          <rect x="46" y="45" width="16" height="29" rx="6" fill="#8b5cf6"></rect>
+          <!-- Candlestick 3 (Hero yellow-top rising candle) -->
+          <line x1="80" y1="22" x2="80" y2="80" stroke="#4c1d95" stroke-width="3" stroke-linecap="round"></line>
+          <rect x="72" y="30" width="16" height="44" rx="6" fill="#6d28d9"></rect>
+          <!-- Rising smooth spark arrow -->
+          <path d="M16 66 L44 48 L62 56 L94 24" stroke="#16181d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M84 23 H95 V34" stroke="#16181d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <!-- Accent dot on peak -->
+          <circle cx="94" cy="24" r="4" fill="#ffe031" stroke="#16181d" stroke-width="2"></circle>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. Compact Portfolio Strip (Keeps Cards Visible Above the Fold) -->
+    <section class="mkt-wallet-strip" aria-label="Your portfolio snapshot">
+      <div class="mkt-wallet-main">
+        <span class="mkt-wallet-label">Net Worth</span>
+        <div class="mkt-wallet-val-row">
+          <strong id="mkt-net-worth" class="mkt-wallet-value">$10,000.00</strong>
+          <span id="mkt-day-pnl" class="mkt-pnl-pill is-flat">0.00%</span>
+        </div>
+      </div>
+
+      <div class="mkt-wallet-meta">
+        <div class="mkt-mini-stat">
+          <span>Cash</span>
+          <strong id="mkt-cash">$10k</strong>
+        </div>
+        <div class="mkt-mini-stat">
+          <span>Held</span>
+          <strong id="mkt-holdings-count">0</strong>
+        </div>
+        <div class="mkt-mini-stat">
+          <span>Rank</span>
+          <strong id="mkt-user-rank">#—</strong>
+        </div>
+        <button
+          type="button"
+          id="btn-mkt-refresh"
+          class="mkt-refresh-btn"
+          aria-label="Refresh prices"
+          title="Refresh live prices"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. Two-Tier Filter Pills (Reference Yellow Active Pill + White Capsules) -->
+    <section class="mkt-filter-dock" aria-label="Filter stocks">
+      <!-- Row 1: Primary Categories -->
+      <div id="mkt-primary-filters" class="mkt-filter-row mkt-filter-row--primary" role="tablist" aria-label="Market categories">
+        <button type="button" class="mkt-tab-pill active" role="tab" aria-selected="true" data-group="all">All</button>
+        <button type="button" class="mkt-tab-pill" role="tab" aria-selected="false" data-group="otw">OTW</button>
+        <button type="button" class="mkt-tab-pill" role="tab" aria-selected="false" data-group="otm">OTM</button>
+        <button type="button" class="mkt-tab-pill" role="tab" aria-selected="false" data-group="students">Students</button>
+        <button type="button" class="mkt-tab-pill" role="tab" aria-selected="false" data-group="teachers">Teachers</button>
+        <button type="button" class="mkt-tab-pill" role="tab" aria-selected="false" data-group="players">Players</button>
+        <button type="button" class="mkt-tab-pill" role="tab" aria-selected="false" data-group="watchlist">Saved</button>
+      </div>
+
+      <!-- Row 2: Award & Risk Tags (SOTW, SOTM, TOTW, TOTM, POTW, POTM...) -->
+      <div id="mkt-sub-filters" class="mkt-filter-row mkt-filter-row--sub" role="group" aria-label="Award and risk tags">
+        <button type="button" class="mkt-sub-chip active" data-tag="all">All Picks</button>
+        <button type="button" class="mkt-sub-chip" data-tag="SOTW">SOTW</button>
+        <button type="button" class="mkt-sub-chip" data-tag="SOTM">SOTM</button>
+        <button type="button" class="mkt-sub-chip" data-tag="TOTW">TOTW</button>
+        <button type="button" class="mkt-sub-chip" data-tag="TOTM">TOTM</button>
+        <button type="button" class="mkt-sub-chip" data-tag="POTW">POTW</button>
+        <button type="button" class="mkt-sub-chip" data-tag="POTM">POTM</button>
+        <button type="button" class="mkt-sub-chip mkt-sub-chip--vol" data-tag="volatile">Volatile</button>
+        <button type="button" class="mkt-sub-chip" data-tag="bluechip">Blue-Chip</button>
+      </div>
+    </section>
+
+    <!-- 6. Slim List Header + Sort Control -->
+    <div class="mkt-list-head">
+      <div class="mkt-list-title-wrap">
+        <h2 id="mkt-list-title" class="mkt-list-title">All Tickers</h2>
+        <span id="mkt-list-count" class="mkt-count-pill">0</span>
+      </div>
+
+      <label class="mkt-sort-wrap" aria-label="Sort stocks">
+        <select id="mkt-sort-select" class="mkt-sort-select">
+          <option value="trending">Trending</option>
+          <option value="gainers">Top Gainers</option>
+          <option value="losers">Top Losers</option>
+          <option value="price_desc">Price: High</option>
+          <option value="volatile">Most Volatile</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- 7. Loading Skeleton Cards -->
+    <div id="mkt-skeleton" class="mkt-skeleton-list" aria-hidden="true">
+      <div class="mkt-skeleton-card"></div>
+      <div class="mkt-skeleton-card"></div>
+      <div class="mkt-skeleton-card"></div>
+    </div>
+
+    <!-- 8. Stacked Rectangular Stock Cards List -->
+    <section
+      id="mkt-stock-list"
+      class="mkt-stock-list"
+      aria-label="Stock cards"
+      aria-live="polite"
+    ></section>
+
+    <!-- 9. Empty State Card (Matches Reference Empty Card Style) -->
+    <div id="mkt-empty" class="mkt-empty hidden">
+      <p id="mkt-empty-title" class="mkt-empty-title">No stocks match this filter yet.</p>
+      <p id="mkt-empty-sub" class="mkt-empty-sub">Clear filters or pick another category above.</p>
+      <button type="button" id="btn-mkt-reset-filters" class="mkt-pill-btn mkt-pill-btn--dark">
+        Reset filters
+      </button>
+    </div>
+
+  </div><!-- /#mkt-hub-view -->
+
+
+  <!-- =========================================================
+       VIEW B: SINGLE REUSABLE STOCK CHART CONTAINER
+       (1 template powers unlimited stocks — loads on card tap)
+       ========================================================= -->
+  <div id="mkt-detail-view" class="mkt-detail-view hidden" aria-hidden="true"></div>
+
+
+  <!-- =========================================================
+       REUSABLE RECTANGULAR STOCK CARD TEMPLATE
+       Matches sketch: Name ("David") prominent + Tag ("SOTW") bottom-left
+       ========================================================= -->
+  <template id="tpl-mkt-card">
+    <article class="mkt-card" role="button" tabindex="0">
+      <!-- Top Row: Monogram + Name/Ticker | Price + % Pill -->
+      <div class="mkt-card-top">
+        <div class="mkt-card-identity">
+          <div class="mkt-card-avatar" aria-hidden="true">
+            <span class="mkt-card-initials">DV</span>
+          </div>
+
+          <div class="mkt-card-names">
+            <div class="mkt-card-name-row">
+              <strong class="mkt-card-name">David</strong>
+              <span class="mkt-card-ticker">$DVD</span>
+            </div>
+            <span class="mkt-card-meta">Student of the Week</span>
+          </div>
+        </div>
+
+        <div class="mkt-card-price-col">
+          <strong class="mkt-card-price">$0.00</strong>
+          <span class="mkt-card-change is-flat">0.00%</span>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Award Tag (bottom-left) + Badges | Sparkline + Star -->
+      <div class="mkt-card-bottom">
+        <div class="mkt-card-badges">
+          <span class="mkt-card-tag">SOTW</span>
+          <span class="mkt-card-vol hidden">VOL</span>
+          <span class="mkt-card-owned hidden">0 sh</span>
+        </div>
+
+        <div class="mkt-card-tail">
+          <div class="mkt-card-spark" aria-hidden="true"></div>
+          <button
+            type="button"
+            class="mkt-star-btn"
+            aria-label="Save to watchlist"
+            aria-pressed="false"
+            title="Toggle watchlist"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+
+  <!-- =========================================================
+       BOTTOM SHEETS (Holdings & Top Traders Leaderboard)
+       ========================================================= -->
+
+  <!-- Sheet 1: My Holdings -->
+  <div
+    id="mkt-portfolio-sheet"
+    class="mkt-sheet hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mkt-port-sheet-title"
+  >
+    <div class="mkt-sheet-backdrop" data-close-mkt-sheet></div>
+    <div class="mkt-sheet-panel">
+      <div class="mkt-sheet-handle" aria-hidden="true"></div>
+
+      <div class="mkt-sheet-header">
+        <div>
+          <h2 id="mkt-port-sheet-title" class="mkt-sheet-title">My Holdings</h2>
+          <p id="mkt-port-sheet-sub" class="mkt-sheet-sub">Tap any position to open its live chart</p>
+        </div>
+        <button type="button" class="mkt-sheet-close" data-close-mkt-sheet aria-label="Close holdings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="mkt-holdings-list" class="mkt-sheet-list"></div>
+    </div>
+  </div>
+
+  <!-- Sheet 2: Top Traders Leaderboard -->
+  <div
+    id="mkt-ranks-sheet"
+    class="mkt-sheet hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mkt-ranks-sheet-title"
+  >
+    <div class="mkt-sheet-backdrop" data-close-mkt-sheet></div>
+    <div class="mkt-sheet-panel">
+      <div class="mkt-sheet-handle" aria-hidden="true"></div>
+
+      <div class="mkt-sheet-header">
+        <div>
+          <h2 id="mkt-ranks-sheet-title" class="mkt-sheet-title">Top Traders</h2>
+          <p class="mkt-sheet-sub">Ranked by cash + live stock value</p>
+        </div>
+        <button type="button" class="mkt-sheet-close" data-close-mkt-sheet aria-label="Close leaderboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="mkt-ranks-list" class="mkt-sheet-list"></div>
+    </div>
+  </div>
+
+</div>

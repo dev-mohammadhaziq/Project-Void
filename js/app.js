@@ -8,6 +8,10 @@ import {
   bindHomeEvents,
   renderHomeProfile
 } from './home.js';
+import {
+  bindMarketEvents,
+  renderMarket
+} from './market.js';
 
 const screens = {
   splash: document.getElementById('screen-splash'),
@@ -17,10 +21,12 @@ const screens = {
 
 const tabStage = document.getElementById('tab-stage');
 const homePanel = document.getElementById('tab-home');
+const marketPanel = document.getElementById('tab-market');
 const pageCache = new Map();
 
 let authPagePromise = null;
 let homePagePromise = null;
+let marketPagePromise = null;
 let currentProfile = null;
 let activeScreen = 'splash';
 let activeAuthView = null;
@@ -56,6 +62,12 @@ function switchTab(tabId) {
   });
 
   if (tabStage) tabStage.scrollTop = 0;
+
+  if (tabId === 'tab-market' && currentProfile) {
+    ensureMarketPageLoaded()
+      .then(() => renderMarket(marketPanel, currentProfile))
+      .catch((err) => console.error(err));
+  }
 }
 
 async function handleLogout() {
@@ -64,7 +76,9 @@ async function handleLogout() {
 
 function handleProfileUpdated(updatedProfile) {
   currentProfile = updatedProfile;
-  renderPlaceholderTabs(updatedProfile);
+  if (marketPanel?.querySelector('#mkt-page')) {
+    renderMarket(marketPanel, updatedProfile);
+  }
 }
 
 // Single-flight loader for pages/login.html
@@ -105,14 +119,28 @@ function ensureHomePageLoaded() {
   return homePagePromise;
 }
 
-// Clean light-theme placeholders for upcoming modules until we build each page
-function renderPlaceholderTabs(profile) {
+// Single-flight loader for pages/market.html
+function ensureMarketPageLoaded() {
+  if (!marketPagePromise) {
+    marketPagePromise = (async () => {
+      await loadPage('pages/market.html', marketPanel);
+      if (!marketPanel.querySelector('#mkt-page')) {
+        throw new Error('pages/market.html is empty or not found.');
+      }
+      bindMarketEvents(marketPanel, {
+        onBack: () => switchTab('tab-home')
+      });
+    })().catch((err) => {
+      marketPagePromise = null;
+      throw err;
+    });
+  }
+  return marketPagePromise;
+}
+
+// Temporary cards for tabs we haven't built yet
+function renderPlaceholderTabs() {
   const tabs = {
-    'tab-market': {
-      badge: 'Stocks',
-      title: 'Void Stock Exchange',
-      desc: `Signed in as ${profile.display_name} (@${profile.username}). Live charts, tickers, and portfolio trading will plug in here.`
-    },
     'tab-quests': {
       badge: 'Side Quests',
       title: 'Group Bounties',
@@ -153,11 +181,6 @@ function renderPlaceholderTabs(profile) {
       panel.dataset.mounted = '1';
     }
   });
-
-  const marketDesc = document.getElementById('tab-market-desc');
-  if (marketDesc) {
-    marketDesc.textContent = `Signed in as ${profile.display_name} (@${profile.username}). Live charts, tickers, and portfolio trading will plug in here.`;
-  }
 }
 
 async function enterApp(profile) {
@@ -166,7 +189,7 @@ async function enterApp(profile) {
 
   await ensureHomePageLoaded();
   renderHomeProfile(homePanel, profile);
-  renderPlaceholderTabs(profile);
+  renderPlaceholderTabs();
   switchTab('tab-home');
   showScreen('app');
 }
