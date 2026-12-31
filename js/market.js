@@ -1,4 +1,9 @@
 import { sb } from './supabase.js';
+import {
+  mountStockDetail,
+  unmountStockDetail,
+  syncStockDetailTick
+} from './stock-detail.js';
 
 const FULL_CASH_FMT = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -134,8 +139,8 @@ const DEMO_STOCKS = [
     sparkline: [71.2, 68.1, 70.0, 66.5, 67.8, 64.2, 65.1, 63.4]
   },
   {
-    id: 'demo-kab',
-    ticker: 'KAB',
+    id: 'demo-mes',
+    ticker: 'MES',
     name: 'Messi',
     award_tag: 'SOTW',
     category: 'students',
@@ -145,7 +150,7 @@ const DEMO_STOCKS = [
     price: 53.4,
     prev_close: 68.1,
     volatility: 0.104,
-    sparkline: [71.2, 90.1, 70.0, 66.5, 107.8, 64.2, 65.1, 95.4]
+    sparkline: [71.2, 90.1, 70.0, 66.5, 107.8, 64.2, 65.1, 53.4]
   }
 ];
 
@@ -567,52 +572,6 @@ function renderStockList(container, flashMap = null) {
 /* ---------------------------------------------------------
    Hub <-> Single Reusable Stock Chart Detail Navigation
    --------------------------------------------------------- */
-function renderDefaultDetailPreview(detailEl, stock) {
-  const pct = getStockChangePct(stock);
-  const dir = trendClass(pct);
-  const holding = state.holdings.get(stock.id);
-  const ownedText = holding && holding.quantity > 0 ? `${holding.quantity} shares` : '0 shares';
-
-  detailEl.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-      <button type="button" class="mkt-circle-btn" data-close-detail aria-label="Back to Stocks">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-      </button>
-      <span class="mkt-card-tag ${stock.period === 'otm' ? 'is-otm' : ''}">${stock.award_tag}</span>
-    </div>
-
-    <div class="subpage-card" style="margin-bottom:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
-        <div>
-          <h2 style="margin-bottom:4px;"></h2>
-          <p class="mkt-detail-sub" style="font-size:0.84rem;color:#7c8491;"></p>
-        </div>
-        <div style="text-align:right;">
-          <strong style="display:block;font-size:1.3rem;font-weight:800;color:#16181d;">${formatCash(stock.price)}</strong>
-          <span class="mkt-card-change ${dir}">${formatPct(pct)}</span>
-        </div>
-      </div>
-
-      <div style="aspect-ratio:1/1;border-radius:20px;background:#f4f5f2;border:1px dashed rgba(22,24,29,0.14);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;">
-        <strong style="font-size:1rem;color:#16181d;margin-bottom:6px;">1:1 Live Chart Slot Ready</strong>
-        <p style="font-size:0.84rem;color:#5f6672;max-width:250px;">TradingView candlesticks, Buy/Sell controls, and position stats for <strong>$${stock.ticker}</strong> mount right here next.</p>
-      </div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:0.84rem;color:#5f6672;">
-        <span>Your position</span>
-        <strong style="color:#16181d;">${ownedText}</strong>
-      </div>
-    </div>
-  `;
-
-  detailEl.querySelector('h2').textContent = `${stock.name} ($${stock.ticker})`;
-  detailEl.querySelector('.mkt-detail-sub').textContent =
-    stock.subtitle || TAG_LABELS[stock.award_tag] || '';
-}
-
 export function openStockDetail(container, stockId) {
   const stock = state.stocks.find((s) => s.id === stockId);
   if (!stock || !container) return;
@@ -633,15 +592,42 @@ export function openStockDetail(container, stockId) {
 
   if (stage) stage.scrollTop = 0;
 
-  if (marketCallbacks.onOpenStock) {
-    marketCallbacks.onOpenStock(detailEl, stock, {
-      profile: state.profile,
-      holding: state.holdings.get(stock.id) || null,
-      close: () => closeStockDetail(container)
-    });
-  } else {
-    renderDefaultDetailPreview(detailEl, stock);
-  }
+  mountStockDetail(detailEl, stock, {
+    profile: state.profile,
+    holding: state.holdings.get(stock.id) || null,
+    isSaved: state.watchlist.has(stock.id),
+    isDemoMode: state.isDemoMode,
+    close: () => closeStockDetail(container),
+    onToggleWatchlist: (id, saved) => {
+      if (saved) state.watchlist.add(id);
+      else state.watchlist.delete(id);
+      persistWatchlist(state.profile?.id);
+      renderStockList(container);
+    },
+    onSparklineSync: (id, tail) => {
+      const target = state.stocks.find((s) => s.id === id);
+      if (target && Array.isArray(tail) && tail.length >= 2) {
+        target.sparkline = tail;
+      }
+    },
+    onTradeExecuted: ({ profile, stock: tradedStock, holding }) => {
+      if (profile) state.profile = profile;
+      if (tradedStock) {
+        const idx = state.stocks.findIndex((s) => s.id === tradedStock.id);
+        if (idx >= 0) state.stocks[idx] = { ...state.stocks[idx], ...tradedStock };
+      }
+      if (holding && holding.quantity > 0) {
+        state.holdings.set(stock.id, holding);
+      } else {
+        state.holdings.delete(stock.id);
+      }
+      renderWalletStrip(container);
+      renderStockList(container);
+      if (marketCallbacks.onProfileUpdated && profile) {
+        marketCallbacks.onProfileUpdated(profile);
+      }
+    }
+  }).catch((err) => console.error('Detail mount error:', err));
 }
 
 export function closeStockDetail(container) {
@@ -650,10 +636,14 @@ export function closeStockDetail(container) {
   const detailEl = container.querySelector('#mkt-detail-view');
   if (!hubEl || !detailEl) return;
 
+  unmountStockDetail();
   state.selectedStockId = null;
   detailEl.classList.add('hidden');
   detailEl.setAttribute('aria-hidden', 'true');
   hubEl.classList.remove('hidden');
+
+  renderWalletStrip(container);
+  renderStockList(container);
 
   const stage = document.getElementById('tab-stage');
   if (stage) stage.scrollTop = state.savedScrollTop;
@@ -861,8 +851,15 @@ function startRealtimeFeed(container) {
     // Subtle live preview motion until public.stocks SQL is deployed
     demoTickTimer = setInterval(() => {
       if (document.hidden || state.stocks.length === 0) return;
-      const idx = Math.floor(Math.random() * state.stocks.length);
-      const stock = state.stocks[idx];
+
+      const openStock = state.selectedStockId
+        ? state.stocks.find((s) => s.id === state.selectedStockId)
+        : null;
+      const stock =
+        openStock && Math.random() < 0.7
+          ? openStock
+          : state.stocks[Math.floor(Math.random() * state.stocks.length)];
+
       const deltaPct = (Math.random() - 0.49) * stock.volatility * 0.45;
       const nextPrice = Math.max(1, Number((stock.price * (1 + deltaPct)).toFixed(2)));
       if (nextPrice === stock.price) return;
@@ -872,7 +869,9 @@ function startRealtimeFeed(container) {
       stock.sparkline = [...stock.sparkline.slice(-11), nextPrice];
 
       renderWalletStrip(container);
-      if (!state.selectedStockId) {
+      if (state.selectedStockId === stock.id) {
+        syncStockDetailTick(stock);
+      } else if (!state.selectedStockId) {
         renderStockList(container, flashMap);
       }
     }, 4500);
@@ -910,7 +909,9 @@ function startRealtimeFeed(container) {
         }
 
         renderWalletStrip(container);
-        if (!state.selectedStockId) {
+        if (state.selectedStockId === updated.id) {
+          syncStockDetailTick(updated);
+        } else if (!state.selectedStockId) {
           renderStockList(container, flashMap);
         }
       }

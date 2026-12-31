@@ -128,7 +128,11 @@ function ensureMarketPageLoaded() {
         throw new Error('pages/market.html is empty or not found.');
       }
       bindMarketEvents(marketPanel, {
-        onBack: () => switchTab('tab-home')
+        onBack: () => switchTab('tab-home'),
+        onProfileUpdated: (updatedProfile) => {
+          currentProfile = updatedProfile;
+          renderHomeProfile(homePanel, updatedProfile);
+        }
       });
     })().catch((err) => {
       marketPagePromise = null;

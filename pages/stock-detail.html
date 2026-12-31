@@ -1,0 +1,586 @@
+<div class="sd-page" id="sd-page">
+
+  <!-- 1. Top Navigation Bar -->
+  <header class="sd-topbar">
+    <button
+      type="button"
+      id="btn-sd-back"
+      class="sd-circle-btn"
+      data-close-detail
+      aria-label="Back to Stocks"
+      title="Back to Stocks"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </button>
+
+    <div class="sd-live-pill" id="sd-live-pill">
+      <span class="sd-live-dot" aria-hidden="true"></span>
+      <span id="sd-live-label">Live Sync</span>
+    </div>
+
+    <div class="sd-top-actions">
+      <button
+        type="button"
+        id="btn-sd-star"
+        class="sd-circle-btn"
+        aria-label="Save to watchlist"
+        aria-pressed="false"
+        title="Watchlist"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="btn-sd-share"
+        class="sd-circle-btn"
+        aria-label="Copy ticker"
+        title="Copy ticker"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Top Market Controls & Timeframes (Placed Above Stock Name & Price) -->
+  <section class="sd-controls-dock" aria-label="Chart timeframe and view settings">
+    <div id="sd-tf-bar" class="sd-tf-bar" role="tablist" aria-label="Chart intervals">
+      <button type="button" class="sd-tf-btn" role="tab" aria-selected="false" data-tf="1m">1m</button>
+      <button type="button" class="sd-tf-btn" role="tab" aria-selected="false" data-tf="5m">5m</button>
+      <button type="button" class="sd-tf-btn" role="tab" aria-selected="false" data-tf="15m">15m</button>
+      <button type="button" class="sd-tf-btn active" role="tab" aria-selected="true" data-tf="1h">1H</button>
+      <button type="button" class="sd-tf-btn" role="tab" aria-selected="false" data-tf="4h">4H</button>
+      <button type="button" class="sd-tf-btn" role="tab" aria-selected="false" data-tf="8h">8H</button>
+      <button type="button" class="sd-tf-btn" role="tab" aria-selected="false" data-tf="1d">1D</button>
+      <button type="button" class="sd-tf-btn" role="tab" aria-selected="false" data-tf="1w">1W</button>
+      <button type="button" class="sd-tf-btn" role="tab" aria-selected="false" data-tf="all">ALL</button>
+    </div>
+
+    <div class="sd-chart-tools">
+      <!-- Toggle Candles vs Smooth Line/Area -->
+      <button
+        type="button"
+        id="btn-sd-chart-type"
+        class="sd-tool-btn"
+        data-mode="candles"
+        aria-label="Switch chart style"
+        title="Candles / Line"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="4" x2="7" y2="20"></line>
+          <rect x="5" y="8" width="4" height="7" rx="1" fill="currentColor"></rect>
+          <line x1="17" y1="5" x2="17" y2="21"></line>
+          <rect x="15" y="10" width="4" height="6" rx="1"></rect>
+        </svg>
+      </button>
+
+      <!-- Chart Overlay Settings Popover Trigger -->
+      <button
+        type="button"
+        id="btn-sd-chart-opts"
+        class="sd-tool-btn"
+        aria-label="Chart indicators and settings"
+        aria-expanded="false"
+        title="Indicators"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="21" x2="4" y2="14"></line>
+          <line x1="4" y1="10" x2="4" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12" y2="3"></line>
+          <line x1="20" y1="21" x2="20" y2="16"></line>
+          <line x1="20" y1="12" x2="20" y2="3"></line>
+          <line x1="2" y1="14" x2="6" y2="14"></line>
+          <line x1="10" y1="8" x2="14" y2="8"></line>
+          <line x1="18" y1="16" x2="22" y2="16"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Collapsible Mini Settings Tray (Indicators & Overlays) -->
+    <div id="sd-opts-tray" class="sd-opts-tray hidden" role="group" aria-label="Chart overlays">
+      <button type="button" class="sd-opt-chip active" data-opt="ma" aria-pressed="true">EMA 9</button>
+      <button type="button" class="sd-opt-chip active" data-opt="vol" aria-pressed="true">Volume</button>
+      <button type="button" class="sd-opt-chip active" data-opt="exits" aria-pressed="true">TP/SL Lines</button>
+      <button type="button" class="sd-opt-chip" id="btn-sd-fit-chart">Fit View</button>
+    </div>
+  </section>
+
+  <!-- 3. Stock Identity & Live Price Header -->
+  <section class="sd-identity" aria-label="Stock overview">
+    <div class="sd-id-left">
+      <div id="sd-avatar" class="sd-avatar" aria-hidden="true">
+        <span id="sd-initials">DV</span>
+      </div>
+
+      <div class="sd-id-copy">
+        <div class="sd-title-row">
+          <h1 id="sd-name" class="sd-name">David</h1>
+          <span id="sd-ticker" class="sd-ticker">($DVD)</span>
+        </div>
+        <div class="sd-badge-row">
+          <span id="sd-award-tag" class="sd-award-tag">SOTW</span>
+          <span id="sd-vol-tag" class="sd-vol-tag hidden">VOLATILE</span>
+          <span id="sd-subtitle" class="sd-subtitle">Student of the Week</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sd-id-right">
+      <strong id="sd-price" class="sd-price">$0.00</strong>
+      <div class="sd-change-row">
+        <span id="sd-change-pill" class="sd-change-pill is-flat">0.00%</span>
+        <span id="sd-change-abs" class="sd-change-abs">$0.00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 1:1 Interactive Chart Stage (TradingView Lightweight Charts Mount) -->
+  <section class="sd-chart-card" aria-label="Live price chart">
+    <!-- Dynamic Crosshair OHLCV Readout Strip -->
+    <div class="sd-ohlc-bar" id="sd-ohlc-bar" aria-live="off">
+      <span class="sd-ohlc-item"><em>O</em><b id="sd-ohlc-o">—</b></span>
+      <span class="sd-ohlc-item"><em>H</em><b id="sd-ohlc-h">—</b></span>
+      <span class="sd-ohlc-item"><em>L</em><b id="sd-ohlc-l">—</b></span>
+      <span class="sd-ohlc-item"><em>C</em><b id="sd-ohlc-c">—</b></span>
+      <span class="sd-ohlc-item sd-ohlc-vol"><em>V</em><b id="sd-ohlc-v">—</b></span>
+    </div>
+
+    <!-- Exact 1:1 Square Region -->
+    <div class="sd-chart-stage" id="sd-chart-stage">
+      <div id="sd-chart-canvas" class="sd-chart-canvas"></div>
+
+      <!-- Loading Shimmer -->
+      <div id="sd-chart-loader" class="sd-chart-loader" aria-hidden="true">
+        <div class="sd-chart-spinner"></div>
+        <span>Syncing live candles...</span>
+      </div>
+
+      <!-- Floating Snap-to-Latest Button (Shows When User Pans Back in History) -->
+      <button
+        type="button"
+        id="btn-sd-jump-live"
+        class="sd-jump-live hidden"
+        aria-label="Jump to latest candle"
+      >
+        Live →
+      </button>
+    </div>
+  </section>
+
+  <!-- 5. Primary Trade Dock (Right Below 1:1 Chart: Buy & Sell) -->
+  <section class="sd-trade-dock" aria-label="Trade actions">
+    <button type="button" id="btn-sd-buy" class="sd-action-btn sd-action-btn--buy">
+      <span class="sd-action-main">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+        <span>Buy</span>
+      </span>
+      <span id="sd-buy-hint" class="sd-action-sub">Ask $0.00</span>
+    </button>
+
+    <button type="button" id="btn-sd-sell" class="sd-action-btn sd-action-btn--sell">
+      <span class="sd-action-main">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
+          <polyline points="16 17 22 17 22 11"></polyline>
+        </svg>
+        <span>Sell</span>
+      </span>
+      <span id="sd-sell-hint" class="sd-action-sub">0 sh held</span>
+    </button>
+  </section>
+
+  <!-- 6. Lower Intelligence & Position Stack -->
+  <div class="sd-details-stack">
+
+    <!-- 6A. Your Position & Active TP/SL Exits -->
+    <section id="sd-position-card" class="sd-card" aria-labelledby="sd-pos-heading">
+      <div class="sd-card-head">
+        <div>
+          <h2 id="sd-pos-heading" class="sd-card-title">Your Position</h2>
+          <span id="sd-pos-sub" class="sd-card-sub">Live equity &amp; auto-exits</span>
+        </div>
+        <span id="sd-pos-pnl-badge" class="sd-change-pill is-flat">$0.00 (0.00%)</span>
+      </div>
+
+      <!-- Empty State When User Owns 0 Shares -->
+      <div id="sd-pos-empty" class="sd-pos-empty">
+        <span>You don’t hold <strong id="sd-pos-empty-ticker">$DVD</strong> yet.</span>
+        <span class="sd-pos-cash">Cash: <strong id="sd-pos-cash-val">$10,000.00</strong></span>
+      </div>
+
+      <!-- Populated Metrics When User Holds Shares -->
+      <div id="sd-pos-grid" class="sd-pos-grid hidden">
+        <div class="sd-metric">
+          <span class="sd-metric-lbl">Shares Held</span>
+          <strong id="sd-pos-shares" class="sd-metric-val">0</strong>
+        </div>
+        <div class="sd-metric">
+          <span class="sd-metric-lbl">Avg Entry</span>
+          <strong id="sd-pos-avg" class="sd-metric-val">$0.00</strong>
+        </div>
+        <div class="sd-metric">
+          <span class="sd-metric-lbl">Market Value</span>
+          <strong id="sd-pos-value" class="sd-metric-val">$0.00</strong>
+        </div>
+        <div class="sd-metric">
+          <span class="sd-metric-lbl">Portfolio Weight</span>
+          <strong id="sd-pos-weight" class="sd-metric-val">0.0%</strong>
+        </div>
+      </div>
+
+      <!-- Active Take Profit / Stop Loss Exit Orders -->
+      <div id="sd-exits-wrap" class="sd-exits-wrap hidden">
+        <div class="sd-exits-head">
+          <span class="sd-exits-title">Armed Exits (TP / SL)</span>
+          <button type="button" id="btn-sd-add-exit" class="sd-mini-link">+ Set Exit</button>
+        </div>
+        <div id="sd-exits-list" class="sd-exits-list"></div>
+      </div>
+    </section>
+
+    <!-- 6B. Session Range & Trader Sentiment -->
+    <section class="sd-card" aria-labelledby="sd-pulse-heading">
+      <div class="sd-card-head">
+        <h2 id="sd-pulse-heading" class="sd-card-title">Session Pulse</h2>
+        <span id="sd-tf-badge" class="sd-pill-tag">1H View</span>
+      </div>
+
+      <!-- Visual Day's Range Track -->
+      <div class="sd-range-block">
+        <div class="sd-range-labels">
+          <span>Low <strong id="sd-range-low">$0.00</strong></span>
+          <span>High <strong id="sd-range-high">$0.00</strong></span>
+        </div>
+        <div class="sd-range-track" aria-hidden="true">
+          <div id="sd-range-fill" class="sd-range-fill" style="width: 50%;"></div>
+          <span id="sd-range-dot" class="sd-range-dot" style="left: 50%;"></span>
+        </div>
+      </div>
+
+      <!-- Crowd Bullish / Bearish Sentiment Split -->
+      <div class="sd-sentiment-block">
+        <div class="sd-sentiment-labels">
+          <span class="sd-bull-txt">Bullish <strong id="sd-bull-pct">64%</strong></span>
+          <span class="sd-bear-txt"><strong id="sd-bear-pct">36%</strong> Bearish</span>
+        </div>
+        <div class="sd-sentiment-track" aria-hidden="true">
+          <div id="sd-sentiment-bull" class="sd-sentiment-bull" style="width: 64%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6C. Key Market Stats Grid -->
+    <section class="sd-card" aria-labelledby="sd-stats-heading">
+      <div class="sd-card-head">
+        <h2 id="sd-stats-heading" class="sd-card-title">Key Stats</h2>
+        <span id="sd-risk-pill" class="sd-pill-tag">Blue-Chip</span>
+      </div>
+
+      <div class="sd-stats-grid">
+        <div class="sd-stat-box">
+          <span class="sd-stat-lbl">Prev Close</span>
+          <strong id="sd-stat-open" class="sd-stat-val">$0.00</strong>
+        </div>
+        <div class="sd-stat-box">
+          <span class="sd-stat-lbl">24h Volume</span>
+          <strong id="sd-stat-vol" class="sd-stat-val">0</strong>
+        </div>
+        <div class="sd-stat-box">
+          <span class="sd-stat-lbl">Volatility</span>
+          <strong id="sd-stat-sigma" class="sd-stat-val">0.0%</strong>
+        </div>
+        <div class="sd-stat-box">
+          <span class="sd-stat-lbl">Period</span>
+          <strong id="sd-stat-period" class="sd-stat-val">OTW</strong>
+        </div>
+        <div class="sd-stat-box">
+          <span class="sd-stat-lbl">Category</span>
+          <strong id="sd-stat-cat" class="sd-stat-val">Students</strong>
+        </div>
+        <div class="sd-stat-box">
+          <span class="sd-stat-lbl">Spread / Fee</span>
+          <strong class="sd-stat-val">$0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6D. About / Award Spotlight -->
+    <section class="sd-card sd-about-card" aria-labelledby="sd-about-heading">
+      <div class="sd-card-head">
+        <h2 id="sd-about-heading" class="sd-card-title">Spotlight Profile</h2>
+        <span id="sd-about-tag" class="sd-award-tag">SOTW</span>
+      </div>
+      <p id="sd-about-desc" class="sd-about-desc">
+        Loading ticker background and award highlights...
+      </p>
+    </section>
+
+    <!-- 6E. Live Order Tape / Recent Activity -->
+    <section class="sd-card" aria-labelledby="sd-tape-heading">
+      <div class="sd-card-head">
+        <h2 id="sd-tape-heading" class="sd-card-title">Order Tape</h2>
+        <div class="sd-seg-mini" role="tablist" aria-label="Order tape filter">
+          <button type="button" class="sd-seg-mini-btn active" role="tab" aria-selected="true" data-tape="all">Market</button>
+          <button type="button" class="sd-seg-mini-btn" role="tab" aria-selected="false" data-tape="mine">Mine</button>
+        </div>
+      </div>
+      <div id="sd-tape-list" class="sd-tape-list"></div>
+    </section>
+
+  </div><!-- /.sd-details-stack -->
+
+
+  <!-- =========================================================
+       CINEMATIC MINIMIZED 1:1 TRADE TICKET MODAL
+       Opens on Buy or Sell — Vice-Versa ($ <-> Units) + TP & SL
+       ========================================================= -->
+  <div
+    id="sd-trade-modal"
+    class="sd-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sd-ticket-title"
+  >
+    <div class="sd-modal-backdrop" data-close-trade></div>
+
+    <div class="sd-ticket" id="sd-ticket-card" data-side="buy">
+      <!-- Top Drag Accent & Header -->
+      <div class="sd-ticket-top">
+        <div class="sd-ticket-asset">
+          <span id="sd-ticket-badge" class="sd-ticket-badge">$DVD</span>
+          <div class="sd-ticket-titles">
+            <h2 id="sd-ticket-title" class="sd-ticket-title">Buy David</h2>
+            <span class="sd-ticket-live">
+              Live <strong id="sd-ticket-price">$0.00</strong>
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="sd-ticket-close"
+          data-close-trade
+          aria-label="Close order ticket"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Buy / Sell Switch + Market / Limit Switch -->
+      <div class="sd-ticket-switches">
+        <div class="sd-side-switch" role="tablist" aria-label="Order side">
+          <button type="button" class="sd-side-btn active" role="tab" aria-selected="true" data-trade-side="buy">Buy</button>
+          <button type="button" class="sd-side-btn" role="tab" aria-selected="false" data-trade-side="sell">Sell</button>
+        </div>
+
+        <div class="sd-type-switch" role="tablist" aria-label="Order execution type">
+          <button type="button" class="sd-type-btn active" role="tab" aria-selected="true" data-order-type="market">Market</button>
+          <button type="button" class="sd-type-btn" role="tab" aria-selected="false" data-order-type="limit">Limit</button>
+        </div>
+      </div>
+
+      <form id="sd-order-form" class="sd-order-form" novalidate>
+
+        <!-- Optional Limit Target Price (Only Visible in Limit Mode) -->
+        <div id="sd-limit-row" class="sd-limit-row hidden">
+          <label for="sd-limit-input">Limit Price ($)</label>
+          <input
+            id="sd-limit-input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="0.00"
+          />
+        </div>
+
+        <!-- Vice-Versa Amount ($) <-> Units (Shares) Converter Box -->
+        <div class="sd-amount-card">
+          <div class="sd-amount-head">
+            <label id="sd-primary-lbl" for="sd-primary-input" class="sd-amount-lbl">Order Amount (USD)</label>
+            <button type="button" id="btn-sd-swap-unit" class="sd-swap-btn" title="Switch between Dollars and Shares">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+              <span id="sd-swap-label">Enter Units</span>
+            </button>
+          </div>
+
+          <div class="sd-input-hero">
+            <span id="sd-input-prefix" class="sd-input-prefix">$</span>
+            <input
+              id="sd-primary-input"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="0.00"
+              aria-label="Order value or share quantity"
+            />
+          </div>
+
+          <!-- Synchronized Vice-Versa Mirror + Available Balance -->
+          <div class="sd-amount-foot">
+            <span id="sd-mirror-readout" class="sd-mirror-readout">≈ 0.0000 shares</span>
+            <span id="sd-avail-readout" class="sd-avail-readout">Avail: $10,000.00</span>
+          </div>
+
+          <!-- Quick Allocation Percentage Chips -->
+          <div class="sd-pct-row" role="group" aria-label="Quick allocation">
+            <button type="button" class="sd-pct-chip" data-pct="25">25%</button>
+            <button type="button" class="sd-pct-chip" data-pct="50">50%</button>
+            <button type="button" class="sd-pct-chip" data-pct="75">75%</button>
+            <button type="button" class="sd-pct-chip sd-pct-chip--max" data-pct="100">MAX</button>
+          </div>
+        </div>
+
+        <!-- Exits: Take Profit (TP) & Stop Loss (SL) Module -->
+        <div class="sd-exits-box">
+          <div class="sd-exits-toggle-row">
+            <div class="sd-exits-label-group">
+              <span class="sd-exits-heading">Auto Exits</span>
+              <span class="sd-exits-sub">TP &amp; SL protection</span>
+            </div>
+
+            <button
+              type="button"
+              id="btn-sd-exits-toggle"
+              class="sd-switch"
+              role="switch"
+              aria-checked="false"
+              aria-label="Enable Take Profit and Stop Loss"
+            >
+              <span class="sd-switch-knob"></span>
+            </button>
+          </div>
+
+          <div id="sd-exits-fields" class="sd-exits-fields hidden">
+            <!-- Take Profit (TP) -->
+            <div class="sd-exit-col sd-exit-col--tp">
+              <div class="sd-exit-col-head">
+                <label for="sd-tp-input">Take Profit (TP)</label>
+                <span id="sd-tp-est" class="sd-exit-est is-up">+$0.00</span>
+              </div>
+              <div class="sd-exit-input-wrap">
+                <span>$</span>
+                <input
+                  id="sd-tp-input"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="Target price"
+                />
+              </div>
+              <div class="sd-exit-presets">
+                <button type="button" class="sd-preset-chip" data-tp-pct="10">+10%</button>
+                <button type="button" class="sd-preset-chip" data-tp-pct="25">+25%</button>
+                <button type="button" class="sd-preset-chip" data-tp-pct="50">+50%</button>
+              </div>
+            </div>
+
+            <!-- Stop Loss (SL) -->
+            <div class="sd-exit-col sd-exit-col--sl">
+              <div class="sd-exit-col-head">
+                <label for="sd-sl-input">Stop Loss (SL)</label>
+                <span id="sd-sl-est" class="sd-exit-est is-down">-$0.00</span>
+              </div>
+              <div class="sd-exit-input-wrap">
+                <span>$</span>
+                <input
+                  id="sd-sl-input"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="Stop price"
+                />
+              </div>
+              <div class="sd-exit-presets">
+                <button type="button" class="sd-preset-chip" data-sl-pct="5">-5%</button>
+                <button type="button" class="sd-preset-chip" data-sl-pct="10">-10%</button>
+                <button type="button" class="sd-preset-chip" data-sl-pct="20">-20%</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Order Receipt Summary -->
+        <div class="sd-receipt">
+          <div class="sd-receipt-row">
+            <span>Est. Order Value</span>
+            <strong id="sd-rec-total">$0.00</strong>
+          </div>
+          <div class="sd-receipt-row">
+            <span>Balance After</span>
+            <strong id="sd-rec-after">$10,000.00</strong>
+          </div>
+        </div>
+
+        <div id="sd-order-msg" class="sd-order-msg" role="alert"></div>
+
+        <!-- Cinematic Primary Execute Button -->
+        <button type="submit" id="btn-sd-submit-order" class="sd-submit-btn">
+          Confirm Buy
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       REUSABLE TEMPLATES (Armed Exits + Live Order Tape Rows)
+       ========================================================= -->
+  <template id="tpl-sd-exit-row">
+    <div class="sd-exit-item">
+      <div class="sd-exit-item-left">
+        <span class="sd-exit-pill">TP</span>
+        <div class="sd-exit-item-info">
+          <strong class="sd-exit-item-price">$0.00</strong>
+          <span class="sd-exit-item-meta">0 sh · Auto-sell</span>
+        </div>
+      </div>
+      <button type="button" class="sd-exit-cancel" aria-label="Cancel exit order">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </template>
+
+  <template id="tpl-sd-tape-row">
+    <div class="sd-tape-row">
+      <div class="sd-tape-left">
+        <span class="sd-tape-side">BUY</span>
+        <div class="sd-tape-info">
+          <strong class="sd-tape-who">@trader</strong>
+          <span class="sd-tape-time">Just now</span>
+        </div>
+      </div>
+      <div class="sd-tape-right">
+        <strong class="sd-tape-total">$0.00</strong>
+        <span class="sd-tape-qty">0 sh @ $0.00</span>
+      </div>
+    </div>
+  </template>
+
+</div>
